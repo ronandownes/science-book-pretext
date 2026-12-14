@@ -30,6 +30,7 @@
     </subsection>
     <subsection><title>Standard</title>
       <p>Fair testing helps isolate cause and effect. If several important factors change at once, it becomes difficult to know which change caused the result.</p>
+      <p>Test the claim that a heavier pendulum swings faster in <xref ref="pw-pendulum-fair-test"/>. Decide what <em>faster</em> means before you choose a measuring instrument.</p>
       <p>Good planning includes a sensible range of values, repeated measurements where useful, a clear method, suitable equipment and attention to safety.</p>
       <example><title>Temperature and dissolving</title><p>To investigate how water temperature affects the time taken for a fixed mass of sugar to dissolve, vary temperature, measure dissolving time and keep the mass of sugar, volume of water, stirring method and container consistent.</p></example>
     </subsection>

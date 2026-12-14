@@ -218,3 +218,9 @@ Keep this list extensive. Contributors should not have to rediscover authoritati
 For stable official documents, a canonical source link is usually preferable to storing another binary copy in the repository. Store a local copy only when there is a clear workflow reason, and record its source and status.
 
 **Specification first. Official assessment guidance second. Professional guidance informs pedagogy. Past papers inform assessment design. Textbooks and commercial papers are references only.**
+
+## Atom model and measurement notes
+
+- [CIAAW isotope data](https://www.ciaaw.org/isotopic-abundances.htm) for the example mass numbers in the first twenty neutral atoms.
+- [McGill WOW Lab on buoyancy](https://wowlab-blueprints.mcgill.ca/en/pdfs/buoyancy/ADDINFO_buoyancy.pdf) for the effect of displaced air on an apparent mass reading.
+- [OpenStax on oscillations](https://openstax.org/books/university-physics-volume-1/pages/15-summary) for the small-angle pendulum model.

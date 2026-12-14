@@ -21,14 +21,16 @@
   <section xml:id="cw-elements-atoms">
     <title>Atoms, elements and the Periodic Table</title>
     <subsection><title>Read less</title>
+      <p><url href="external/atom.html">Open Inside the atom</url>. Start with hydrogen. Before selecting helium, predict what you will see in the nucleus and outside it. Then try lithium. Where does its third electron go?</p>
       <p>An <term>element</term> is a substance made from only one type of atom. The Periodic Table organises elements so that patterns in their properties can be seen.</p>
     </subsection>
     <subsection><title>Standard</title>
-      <p>Atoms contain a small central nucleus with protons and neutrons, surrounded by electrons. Protons have positive charge, electrons negative charge and neutrons no electrical charge.</p>
+      <p>Every atom has a small central nucleus containing protons. Most nuclei also contain neutrons. Hydrogen-1 has just one proton in its nucleus. Electrons occupy the space around the nucleus. Protons have positive charge, electrons negative charge and neutrons no electrical charge.</p>
       <p>The atomic number identifies an element because it equals the number of protons in each atom of that element. Elements in the same group of the Periodic Table often show related chemical behaviour.</p>
       <p>Metals and non-metals show broad differences in properties, though real elements do not all fit a simplistic checklist perfectly.</p>
     </subsection>
     <subsection><title>Go deeper</title>
+      <p>Build a neutral oxygen-16 atom in the app. A partner adds a neutron. Another removes an electron from the original atom. Which models still show oxygen? Defend your choice using the number of protons.</p>
       <p>The modern Periodic Table is organised by atomic number, not atomic mass. Its repeating patterns arise from electron structure. Junior Cycle does not require a full quantum model, but recognising that periodic patterns have a structural cause is more useful than treating groups as unrelated facts.</p>
     </subsection>
   </section>
@@ -64,14 +66,17 @@
   <section xml:id="cw-conservation">
     <title>Conservation of mass</title>
     <subsection><title>Read less</title>
-      <p>In a chemical reaction, atoms are rearranged. They are not created or destroyed. In a closed system, total mass remains constant.</p>
+      <p>When ice melts, the water molecules remain intact. When hydrogen and oxygen react to form water, the atoms change partners. In both changes the total mass stays the same if no matter enters or leaves.</p>
     </subsection>
     <subsection><title>Standard</title>
       <p>If a reaction seems to lose mass, matter may have escaped as a gas. If it seems to gain mass, a reactant such as oxygen may have entered from the air. A closed system helps reveal conservation clearly.</p>
-      <p>Balanced equations reflect the same idea symbolically: the number of atoms of each element is the same before and after the reaction.</p>
+      <p>In <url href="external/atom.html">Inside the atom</url>, choose Matter and then Reaction. Draw two hydrogen molecules and one oxygen molecule. Rearrange the four H atoms and two O atoms to make water. Compare your drawing with the model.</p>
+      <p><m>2\mathrm{H}_2 + \mathrm{O}_2 \longrightarrow 2\mathrm{H}_2\mathrm{O}</m>. The number of molecules changes from three to two. The count of each kind of atom stays the same.</p>
     </subsection>
     <subsection><title>Go deeper</title>
-      <p>Mass conservation provides a bridge between observable laboratory measurements and the particle model. It is strong evidence that chemical reactions reorganise matter rather than make matter vanish or appear.</p>
+      <p>Suppose the gas from a reaction stays in a balloon attached to a flask. The balloon expands. Does a lower balance reading prove a leak? Try the Buoyancy question in the app.</p>
+      <p>The balloon pushes more air aside. The surrounding air exerts a larger upward force, called <term>upthrust</term>, so the balance has less weight to support. With an extra <m>0.50</m> L of air displaced at about <m>1.2</m> g per litre, the reading falls by roughly <m>0.60</m> g. The missing reading is equivalent to the mass of the extra air displaced. No atoms need have escaped.</p>
+      <p>Compare that explanation with the measurements in <xref ref="pr-conservation-mass"/>. Give one observation and two possible explanations for a fall in the reading.</p>
     </subsection>
   </section>
 

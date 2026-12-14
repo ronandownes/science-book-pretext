@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <pretext xmlns:xi="http://www.w3.org/2001/XInclude">
   <book xml:id="jc-science">
-    <title>JC Science</title>
+    <title>Well Connected Science</title>
     <subtitle>Understand it. Use it. Think like a scientist.</subtitle>
     <frontmatter>
       <titlepage>
-        <author><personname>Open JC Science Project</personname></author>
+        <author><personname>Ronan Downes</personname></author>
       </titlepage>
       <preface xml:id="how-to-use-this-book">
         <title>How to use this book</title>
-        <p>This is not a printed textbook copied onto a screen. It is a learning system built around the Junior Cycle Science specification.</p>
+        <p>Begin with a question. Does a heavier pendulum swing faster? Can a balance reading fall even if no gas escapes? Record your first idea so that you can return to it after you have seen the evidence.</p>
+        <p>Try <url href="external/atom.html">Inside the atom</url>, investigate <xref ref="pw-pendulum-fair-test"/> or browse the <url href="specification/">Junior Cycle Science learning outcomes</url>.</p>
         <p>Substantial ideas use three reading routes. <em>Read less</em> removes unnecessary reading load without removing the science. <em>Standard</em> gives the complete Junior Cycle explanation. <em>Go deeper</em> increases precision, mechanism, connection and transfer.</p>
         <p>Use retrieval questions before rereading. Attempt a prediction before revealing an explanation. Use hints as temporary supports, then return later without them. Practical work and Nature of Science are woven through every strand.</p>
       </preface>

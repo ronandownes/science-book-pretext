@@ -1,6 +1,12 @@
-# JC Science — PreTeXt
+# Science Book PreTeXt
 
 An open, expandable Junior Cycle Science learning resource for Ireland, authored in PreTeXt.
+
+The project name is `science-book-pretext`. The reader-facing title is *Well Connected Science*. The cover lives at [Books / Science](https://ronandownes.github.io/books/science/). The stable book identifier remains `jc-science`.
+
+[Inside the atom](https://ronandownes.github.io/science-book-pretext/external/atom.html) is a self-contained offline-capable activity in `assets/atom.html`. CW3 covers the atom builder. CW2 uses models of physical change, reaction and separation. CW1 connects changes of mass reading to system boundaries and air buoyancy. The pendulum investigation pairs NS2–4 with PW1–3. Classroom datasets are illustrative.
+
+The outcomes page supplies the text for its clipboard action and its print reference. After changing any outcome, run `python tools/outcomes_pdf.py` with ReportLab installed and commit the regenerated file under `assets/`.
 
 ## Read this first
 
@@ -244,11 +250,11 @@ Avoid decisions that unnecessarily box the project in.
 ## Build
 
 ```bash
-python -m pip install "pretext==2.44.0"
+python -m pip install -r requirements.txt
 pretext build web
 ```
 
-The HTML output is written to `output/web/`.
+The HTML output is written to `output/output/web/`.
 
 ## Structure
 

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the atom · Well Connected Science</title>
+<style>
+:root{--ink:#172832;--muted:#4b6069;--line:#cfd9dc;--teal:#075d56;--p:#b4392c;--n:#636d7a;--e:#1266b5;--paper:#f6f9fa}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:1rem/1.48 system-ui,"Segoe UI",sans-serif;background:white}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.13;font-family:Georgia,serif;text-wrap:balance}
+h1{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.03em}h2{font-size:clamp(1.7rem,3vw,2.4rem)}h3{font-size:1.35rem}
+a{color:var(--teal);text-underline-offset:.2em}
+button,input{font:inherit;color:inherit}
+button{border:1px solid #b6c6ca;background:white;border-radius:7px;min-height:44px;font-weight:600;cursor:pointer;padding:.54rem .95rem;line-height:1.22;touch-action:manipulation}
+button:hover:enabled{background:#e8f3f1;border-color:#528d86;color:#133a38}
+button:disabled{opacity:.42;cursor:default}
+.primary,button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+:focus-visible{outline:3px solid #b96c05;outline-offset:3px}
+header,main,footer{width:min(1120px,93%);margin:auto}
+header,footer,.row,.spread,.brand{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+header,.spread,footer{justify-content:space-between}
+header{padding:.8rem 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:730;text-decoration:none;color:var(--ink);font-size:1.05rem}
+.brand svg{width:34px;height:34px}
+header a:not(.brand),footer{font-size:.9rem}
+main{padding:1.25rem 0}
+.title{margin-bottom:1.05rem}
+.kicker,.sub{font-size:.77rem;letter-spacing:.1em;text-transform:uppercase;font-weight:750;color:var(--teal)}
+.kicker{margin-bottom:.28rem}
+nav{display:flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;background:#eef2f3;border-radius:10px}
+nav button{background:transparent;border-color:transparent;padding:.6rem .9rem}
+.elements{display:grid;grid-template-columns:repeat(10,1fr);gap:.38rem;margin-bottom:1rem}
+.elements button{display:flex;align-items:baseline;justify-content:center;gap:.45rem;padding:.42rem .15rem;font-size:1.2rem}
+.elements small{font-size:.75rem;font-weight:500;min-width:1em}
+.board{display:grid;grid-template-columns:1.05fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+figure{background:var(--paper);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:1rem}
+figure svg{width:100%;height:clamp(260px,38vh,388px);display:block}
+figcaption,.note,footer{color:var(--muted);font-size:.9rem}
+figcaption{text-align:center}
+.info{padding:clamp(1rem,2.3vw,2rem);display:flex;flex-direction:column;justify-content:center;gap:1rem}
+.tile{display:grid;place-items:center;min-width:4rem;padding:.2rem .55rem;border:1.5px solid var(--ink);border-radius:6px;line-height:1.1}
+.tile strong{font:700 2rem Georgia,serif}.tile small{justify-self:start}
+.stats,.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.stats>div{border-top:1px solid var(--line);padding:.6rem 0}
+.stats strong{display:block;font-size:1.6rem;line-height:1.2}
+.stats span,.key{font-size:.9rem;font-weight:600}
+.dot{display:inline-grid;place-items:center;width:1.3rem;height:1.3rem;border-radius:50%;font:bold .92rem/1 system-ui;color:#fff;vertical-align:middle;margin-right:.23rem}
+.p{background:var(--p)}.n{background:var(--n)}.e{background:var(--e)}
+.metrics{grid-template-columns:1fr 1fr;gap:1rem}
+.metrics strong{display:block;font-size:1.2rem}.metrics div{font-size:.94rem;color:var(--muted)}
+.callout{border-left:3px solid var(--teal);background:#eff7f5;padding:.75rem 1rem}
+.callout p{margin-top:.25rem}
+details{margin-top:.9rem;padding:.75rem 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:650;color:var(--teal)}details p{max-width:83ch;margin-top:.5rem}
+footer{padding:1rem 0 2rem;border-top:1px solid var(--line)}
+.adjust{display:grid;grid-template-columns:minmax(0,1fr) 44px 60px 44px;gap:.5rem;align-items:center}
+.adjust input{width:100%;text-align:center;min-height:44px;border:1px solid var(--line);border-radius:6px;font-weight:700;appearance:textfield;-moz-appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.adjust button{font-size:1.25rem;padding:0}
+.feedback{color:#7a400c;background:#fff5e3;border-left:3px solid #bf751c;padding:.8rem 1rem}
+.feedback:empty{display:none}.good{color:#075749;background:#e6f5ee;border-left-color:#13775b}
+.choices{display:grid;gap:.54rem;margin-top:.35rem}
+.choices button{text-align:left;font-weight:530}
+.choices button.right{background:#e6f5ee;color:#075749;border-color:#13775b;opacity:1}
+.choices button.retry{border-color:#bf751c;background:#fff5e3}
+.box{max-width:740px;margin:.8rem auto 1.2rem;border:1px solid var(--line);padding:clamp(1rem,3vw,2.2rem);border-radius:12px;display:grid;gap:1.1rem}
+.progress{display:flex;gap:.42rem}.progress span{background:#dce4e7;height:5px;border-radius:4px;flex:1}.progress .done{background:var(--teal)}
+#matterMenu{margin-bottom:1rem}.key{display:inline-flex;gap:.3rem;align-items:center}
+[hidden]{display:none!important}
+@media(max-width:850px){.board{grid-template-columns:1fr}.title{gap:.9rem}nav{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}nav button{padding:.55rem .25rem;font-size:.95rem}figure svg{height:265px}.elements{grid-template-columns:repeat(10,1fr)}.elements button{display:grid;place-items:center;gap:0;line-height:1.05}.info{gap:.82rem}}
+@media(max-width:560px){body{font-size:.96rem}header{gap:.45rem}.brand{font-size:.96rem}.brand svg{width:27px;height:27px}header .row a{display:none}header button{padding:.4rem .65rem;font-size:.83rem}main{padding:.9rem 0}nav{gap:.13rem}nav button{font-size:.83rem}figure{padding:.7rem}figure svg{height:225px}.elements{gap:.25rem;grid-template-columns:repeat(5,1fr)}.elements button{font-size:1rem;display:flex;gap:.25rem;padding:.15rem}.elements small{font-size:.65rem}.stats span{font-size:.79rem}.dot{width:1.1rem;height:1.1rem;font-size:.78rem;margin-right:.12rem}.adjust{gap:.3rem}button{padding:.55rem .7rem}.info{padding:.95rem}.metrics{gap:.3rem}.title{margin-bottom:.8rem}#matterMenu{gap:.32rem}#matterMenu button{font-size:.85rem;flex:1}.stats strong{font-size:1.4rem}}
+@media print{header button,nav,.elements,.actions,footer button{display:none}.board{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="https://ronandownes.github.io/books/science/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" role="img" aria-hidden="true"><title id="title">Well Connected</title><path d="M9 9V35M35 9V35M9 9L35 35M35 9L9 35" fill="none" stroke="#858585" stroke-width="2.6"/><circle cx="9" cy="9" r="7" fill="#E63329"/><circle cx="35" cy="9" r="7" fill="#3FAE49"/><circle cx="9" cy="35" r="7" fill="#2D7DD2"/><circle cx="35" cy="35" r="7" fill="#1A1A1A"/><circle cx="22" cy="22" r="7" fill="#858585"/></svg> Well Connected Science</a>
+<div class="row"><a href="https://ronandownes.github.io/science-book-pretext/specification/#CW2">Learning outcomes</a><button id="full">Full screen</button></div>
+</header>
+<main>
+<div class="spread title">
+<div><p class="kicker">Junior Cycle · Chemical world</p><h1>Inside the atom</h1></div>
+<nav aria-label="Activities"><button data-mode="explore" aria-pressed="true">Explore</button><button data-mode="build" aria-pressed="false">Build</button><button data-mode="matter" aria-pressed="false">Matter</button><button data-mode="quiz" aria-pressed="false">Exit ticket</button></nav>
+</div>
+<div class="elements" id="elements" role="group" aria-label="First twenty elements in atomic number order"></div>
+<div id="matterMenu" class="row" hidden><button data-case="0">Changing state</button><button data-case="1">Reaction</button><button data-case="2">Separation</button><button data-case="3">Buoyancy</button></div>
+<div id="board" class="board">
+<figure><svg id="diagram" viewBox="0 0 440 380" role="img" aria-label="Atomic model"></svg><figcaption id="caption"></figcaption></figure>
+<section class="info" id="info" aria-label="Activity"></section>
+</div>
+<div id="ticket" class="box" hidden></div>
+<div role="status" id="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></div>
+<details id="guide"><summary>Teaching notes · CW1, CW2 and CW3</summary>
+<p><b>Before showing the answer</b> ask everyone to sketch a neutral atom of oxygen. Which number fixes its identity? Ask students to defend their choice to a partner. Use Build to check the sketch and then try a different atom without help.</p>
+<p><b>In Matter</b> ask students to count each kind of atom and draw their own after-picture before revealing the model. Ask which links changed. Try the balloon if someone says a lower reading always means matter has escaped.</p>
+<p><b>Use the exit ticket</b> to decide what to revisit. If a student confuses charge with identity, ask what stays the same when oxygen gains an electron. If they split water molecules when boiling, ask them to draw the particles in the steam and again after condensation. Ask them to revise and explain their first sketch.</p>
+<p><b>Model limits</b> The first 20 neutral atoms are shown in their ground states, using one common isotope each. Shells represent energy levels. The circles do not show paths, true sizes or distances. Colours and symbols are labels. A change of element here selects a different example. Ordinary chemical reactions rearrange atoms without changing their nuclei.</p>
+</details>
+</main>
+<footer><span>Ronan Downes · Well Connected Science · V1</span><div class="row"><a id="download" href="atom.html" download="Inside-the-atom.html">Download for offline use</a><a href="https://ronandownes.github.io/science-book-pretext/specification/#CW2">CW2 and CW3</a></div></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const elements=[
+ ['H','Hydrogen',1],['He','Helium',4],['Li','Lithium',7],['Be','Beryllium',9],['B','Boron',11],
+ ['C','Carbon',12],['N','Nitrogen',14],['O','Oxygen',16],['F','Fluorine',19],['Ne','Neon',20],
+ ['Na','Sodium',23],['Mg','Magnesium',24],['Al','Aluminium',27],['Si','Silicon',28],['P','Phosphorus',31],
+ ['S','Sulfur',32],['Cl','Chlorine',35],['Ar','Argon',40],['K','Potassium',39],['Ca','Calcium',40]
+];
+let mode='explore', z=1, task=0, counts=[1,0,1], example=0;
+const labels=['Protons','Neutrons','Electrons'], signs=['+','0','−'], kinds=['p','n','e'];
+const dot=i=>'<span aria-hidden="true" class="dot '+kinds[i]+'">'+signs[i]+'</span>';
+const shells=e=>[2,8,8,2].map(n=>{const fill=Math.min(e,n);e-=fill;return fill}).filter(Boolean);
+const text=(x,y,s,size=18,fill='#172832',weight=600)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" fill="'+fill+'" font-family="system-ui,sans-serif" font-weight="'+weight+'" font-size="'+size+'">'+s+'</text>';
+const circle=(x,y,r,fill,line='none',width=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+line+'" stroke-width="'+width+'"/>';
+function draw(svg,desc,caption){
+ $('diagram').innerHTML=svg;$('diagram').setAttribute('aria-label',desc);$('caption').textContent=caption;
+}
+function drawAtom(p,n,e){
+ const levels=shells(e),num=p+n;
+ const rad=levels.length===4?[82,111,140,169]:levels.length===3?[86,128,169]:levels.length===2?[94,162]:[130];
+ let svg='',size=Math.min(25,60/Math.sqrt(Math.max(num,1)));
+ levels.forEach((v,j)=>{
+  svg+=circle(220,190,rad[j],'none','#95abb4',1.8);
+  for(let i=0;i<v;i++){
+   const a=(i/v)*Math.PI*2-Math.PI/2+j*.25;
+   const x=220+rad[j]*Math.cos(a),y=190+rad[j]*Math.sin(a);
+   svg+=circle(x,y,12,'#1266b5','#fff',1.5)+text(x,y-1,'−',17,'#fff',700);
+  }
+ });
+ // Select the nearest points of a hexagonal grid, then centre the cluster.
+ const grid=[];
+ for(let i=-5;i<=5;i++)for(let j=-5;j<=5;j++){
+  const x=(i+j/2)*size*2.08,y=j*size*1.8;grid.push({x,y,d:x*x+y*y});
+ }
+ const pts=grid.sort((a,b)=>a.d-b.d).slice(0,num);
+ const centre=k=>pts.reduce((a,b)=>a+b[k],0)/(num||1);
+ const dx=220-centre('x'),dy=190-centre('y');
+ pts.forEach(({x,y},i)=>{
+  const proton=Math.round((i+1)*p/num)>Math.round(i*p/num);
+  svg+=circle(dx+x,dy+y,size,proton?'#b4392c':'#636d7a')+text(dx+x,dy+y-.5,proton?'+':'0',size*1.29,'white',700);
+ });
+ if(num===0)svg+=text(220,190,'No nucleus',18,'#54646c');
+ const desc=p+' protons, '+n+' neutrons, '+e+' electrons. Shells from the inside out: '+(levels.join(', ')||'none')+'.';
+ draw(svg,desc,mode==='build'?'Your particle counts · A model in progress':'Shell model · Sizes and distances are not to scale');
+ $('status').textContent=(mode==='explore'?elements[z-1][1]+'. ':'')+desc;
+}
+function choices(el,q,opts,answer,why,done=()=>{}){
+ el.innerHTML='<h3>'+q+'</h3><div class="choices">'+opts.map((a,i)=>'<button data-answer="'+i+'">'+a+'</button>').join('')+'</div><div class="feedback" role="status"></div>';
+ const buttons=el.querySelectorAll('button'),fb=el.querySelector('.feedback');
+ let first=true;
+ buttons.forEach((b,i)=>b.onclick=()=>{
+  const ok=i===answer;b.className=ok?'right':'retry';fb.className='feedback'+(ok?' good':'');
+  fb.textContent=(ok?'Yes. ':'Try again. ')+why[i];
+  if(ok){buttons.forEach(btn=>btn.disabled=true);done(first,el)}first=false;
+ });
+}
+function explore(){
+ const [symbol,name,mass]=elements[z-1],s=shells(z);
+ $('elements').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===z-1)));
+ drawAtom(z,mass-z,z);
+ const prompts={1:'This hydrogen nucleus is a single proton. Where is the negative charge?',2:'The first shell now holds two electrons. Where will the next electron go in lithium?',3:'A third electron occupies a second shell. Why is lithium still neutral?',8:'Eight protons identify oxygen. Would a ninth neutron change its identity?',10:'Neon has two filled shells. Predict the arrangement in sodium.',18:'Look at the outer shell. What do you expect to see in potassium?',19:'Potassium has one electron in its fourth shell. Compare it with lithium and sodium.',20:'Compare calcium with magnesium. What do their outer shells have in common?'};
+ $('info').innerHTML='<div class="row"><div class="tile"><small>'+z+'</small><strong>'+symbol+'</strong></div><div><p class="sub">Neutral atom</p><h2>'+name+'-'+mass+'</h2></div></div>'+
+ '<div class="stats">'+[z,mass-z,z].map((v,i)=>'<div><strong>'+v+'</strong><span>'+dot(i)+labels[i]+'</span></div>').join('')+'</div>'+
+ '<div class="metrics"><div>Shells, inside out<strong>'+s.join(' · ')+'</strong></div><div>Mass number<strong>'+z+' + '+(mass-z)+' = '+mass+'</strong></div></div>'+
+ '<div class="callout"><b>Think aloud</b><p>'+(prompts[z]||'How do you know this atom is neutral? Which number tells you the element?')+'</p></div>'+
+ '<div class="spread actions"><button id="prev" '+(z===1?'disabled':'')+'>← Back</button><button id="predict">Predict</button><button class="primary" id="next">'+(z===20?'Build an atom':elements[z][1]+' →')+'</button></div><div id="prediction" hidden></div>';
+ $('prev').onclick=()=>pick(z-1);$('next').onclick=()=>z===20?switchTo('build'):pick(z+1);
+ $('predict').onclick=()=>{
+  const box=$('prediction');box.hidden=false;
+  const target=z===20?8:z+1;
+  choices(box,'How many electrons in a neutral atom of '+elements[target-1][1].toLowerCase()+' (atomic number '+target+')?',
+   [target-1,target,target+1].map(String),1,
+   ['One more proton than electron gives a positive charge.','Proton and electron counts match, so the net charge is zero.','One extra electron would give a negative charge.']);
+  box.querySelector('button').focus();
+ };
+}
+function pick(value){z=value;explore()}
+const tasks=[2,3,6,8,11,17,20];
+function build(){
+ const t=tasks[task],[sym,name,a]=elements[t-1];
+ $('info').innerHTML='<p class="sub">Build '+(task+1)+' of '+tasks.length+'</p><h2>'+name+'-'+a+'</h2><p>Make a neutral atom. The atomic number is <b>'+t+'</b> and the mass number is <b>'+a+'</b>.</p>'+
+ labels.map((l,i)=>'<div class="adjust"><label for="num'+i+'">'+dot(i)+l+'</label><button aria-label="Remove one '+l.slice(0,-1).toLowerCase()+'" data-step="-1">−</button><input id="num'+i+'" type="number" min="0" max="'+(i===1?22:20)+'" value="'+counts[i]+'" inputmode="numeric"><button aria-label="Add one '+l.slice(0,-1).toLowerCase()+'" data-step="1">+</button></div>').join('')+
+ '<div class="row actions"><button id="check" class="primary">Check my model</button><button id="hint">Hint</button><button id="clear">Clear</button></div><div id="result" class="feedback" role="status"></div><button id="another" class="primary" hidden></button>';
+ const inputs=[...$('info').querySelectorAll('input')];
+ function update(){
+  counts=inputs.map(i=>Number(i.value));drawAtom(...counts);$('result').textContent='';$('another').hidden=true;
+  inputs.forEach((x,i)=>{x.previousElementSibling.disabled=counts[i]<=0;x.nextElementSibling.disabled=counts[i]>=Number(x.max)});
+ }
+ inputs.forEach(x=>{
+  x.oninput=()=>{if(x.value!=='')x.value=Math.min(Number(x.max),Math.max(0,Math.floor(Number(x.value))));update()};
+  x.onblur=()=>{if(x.value==='')x.value='0'};
+  for(let btn of [x.previousElementSibling,x.nextElementSibling])btn.onclick=()=>{x.value=Number(x.value)+Number(btn.dataset.step);update()};
+ });
+ const feedback=(message,ok=false)=>{$('result').className='feedback'+(ok?' good':'');$('result').textContent=message};
+ $('clear').onclick=()=>{inputs.forEach(x=>x.value=0);update()};
+ $('hint').onclick=()=>feedback('Atomic number counts protons. Mass number counts protons and neutrons together. Opposite charges must balance.');
+ $('check').onclick=()=>{
+  const [p,n,e]=counts;
+  if(p!==t)return feedback(p?'You have built the nucleus of '+elements[p-1][1].toLowerCase()+'. Which particle count must equal '+t+'?':'You need a nucleus. Start with the atomic number.');
+  if(p+n!==a)return feedback('You have the right element. Your mass number is '+(p+n)+'. Keep the protons and adjust the neutrons to reach '+a+'.');
+  if(e!==p)return feedback('The nucleus is right. You have '+(e>p?'more negative than positive':'more positive than negative')+' charges. How could you balance them?');
+  feedback('Correct. '+sym+' has '+p+' protons and '+e+' electrons. Its mass number is '+(p+n)+'. Now explain which count identifies the element.',true);
+  $('another').hidden=false;$('another').textContent=task===tasks.length-1?'Use the model →':'Build '+elements[tasks[task+1]-1][1].toLowerCase()+' →';
+ };
+ $('another').onclick=()=>{if(task===tasks.length-1){task=0;counts=[1,0,1];switchTo('matter')}else{task++;build();$('num0').focus()}};
+ update();
+}
+const atom=(x,y,k)=>circle(x,y,k==='O'?24:16,k==='O'?'#ab392f':'#e5f1fc',k==='O'?'#872d24':'#225890',2)+text(x,y,k,17,k==='O'?'white':'#14446e');
+const water=(x,y,a=0)=>'<g transform="translate('+x+' '+y+') rotate('+a+')">'+atom(-29,22,'H')+atom(29,22,'H')+atom(0,0,'O')+'</g>';
+const pair=(x,y,k)=>{let r=k==='O'?23:15;return atom(x-r,y,k)+atom(x+r,y,k)};
+const grain=(x,y)=>'<path d="M'+x+' '+y+'l17 -17 22 9 2 21 -27 8Z" fill="#dbb578" stroke="#755322" stroke-width="2"/>';
+function scene(after){
+ let svg='',desc='',caption='';
+ if(example===0){
+  const pos=after?[[70,92,-20],[340,80,150],[135,286,35],[356,271,-85]]:[[155,227,10],[253,220,-25],[173,305,180],[278,305,195]];
+  svg=pos.map(p=>water(...p)).join('');desc=after?'Four water molecules spread apart as water vapour.':'Four water molecules close together as liquid water.';
+  caption=after?'Water vapour · H₂O':'Liquid water · H₂O';
+ }else if(example===1){
+  svg=after?water(125,170,15)+water(315,170,-15):pair(107,105,'H')+pair(107,253,'H')+pair(302,180,'O');
+  desc=after?'Two water molecules.':'Two hydrogen molecules and one oxygen molecule.';caption=after?'2 H₂O':'2 H₂ + O₂';
+ }else if(example===2){
+  svg=after?'<path d="M40 84 H401 L265 177 H179Z" fill="#fff" stroke="#526974" stroke-width="3"/>'+grain(132,105)+grain(207,133)+grain(255,111)+water(111,285)+water(222,280,-40)+water(321,297,190):grain(185,125)+grain(304,179)+grain(112,258)+water(118,138)+water(233,237,-80)+water(307,272,155);
+  desc=after?'Three grains trapped on a filter, with three water symbols below.':'Three grains mixed with three water symbols.';caption=after?'Residue above · Filtrate below':'Sand and water · Different scales';
+ }else{
+  const ry=after?81:26,rx=after?86:34,cy=190-ry;
+  svg='<path d="M193 190h54v36l37 54h-128l37-54Z" stroke="#536671" stroke-width="3" fill="white"/><path d="M181 246h78l20 30H161Z" fill="#b5d8e8"/><ellipse cx="220" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="#d0e7e0" stroke="#14685b" stroke-width="3"/><rect x="94" y="281" width="252" height="66" rx="8" fill="#263e4d"/>'+text(220,313,after?'199.4 g':'200.0 g',29,'white');
+  desc=after?'Expanded balloon and balance reading of 199.4 grams.':'Small balloon and balance reading of 200.0 grams.';caption='Illustrative readings · Closed apparatus';
+ }
+ draw(svg,desc,caption);
+}
+const cases=[
+ ['Liquid to gas','Sketch what happens to four water molecules when water boils. Do any of the links inside each molecule break?',
+  'Which description fits both pictures?',['The molecules grew larger.','The same H₂O molecules are farther apart.','Water split into hydrogen and oxygen.'],1,
+  ['Compare the size of one H₂O group in each view.','This is a physical change. Each molecule still contains two H atoms and one O atom.','Look at each group. Are the H atoms still attached to O?'],
+  'Condense the vapour. Draw the four molecules again and count the atoms.'],
+ ['Making water','Two H₂ molecules and one O₂ molecule react. Predict how many water molecules can form. Draw them before you look.',
+  'What explains conservation of mass here?',['Both sides have the same number of molecules.','Some hydrogen atoms disappeared.','Four H atoms and two O atoms are present on each side.'],2,
+  ['Count the groups. There were three molecules and now there are two.','Count individual H symbols on each side.','The atoms have new partners. This is a chemical change. The same atoms account for the same total mass in the closed system.'],
+  'Draw the model for four H₂ and two O₂ molecules. Explain why the number of molecules can change.'],
+ ['Separating a mixture','We pour a mixture of sand and water through filter paper. Predict what passes through. Each gold shape stands for a whole grain of sand.',
+  'Why can this mixture be separated by filtration?',['The grains are too large to pass through the pores.','The filter turns sand into a new substance.','The filter removes every dissolved substance.'],0,
+  ['The filter retains the insoluble sand. Water passes through. Both substances keep their identities.','Each grain remains sand. Look at where the grains finish.','Dissolved salt would pass through ordinary filter paper with the water.'],
+  'Salt is dissolved in the water too. How could you recover salt from the filtrate?'],
+ ['Did gas escape?','Gas produced inside a closed apparatus expands a balloon. Predict the balance reading if the balloon displaces an extra 0.50 L of air. One litre of air has a mass of about 1.2 g here.',
+  'Does the lower reading prove that matter escaped?',['Yes. The gas must have escaped.','No. The larger balloon experiences more upthrust.','Yes. Gas has no mass.'],1,
+  ['Could the surrounding air exert a larger upward force?','The extra air displaced has a mass of about 0.60 g. More upthrust reduces the reading by about 0.60 g even with all the matter still inside.','Gases have mass. Think about the mass of the surrounding air that the balloon displaces.'],
+  'Use two sentences. First give the observation, then propose an explanation. What would help rule out a leak?']
+];
+function matter(){
+ const [name,prompt,q,opts,answer,why,transfer]=cases[example];
+ document.querySelectorAll('[data-case]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===example)));
+ scene(false);
+ $('info').innerHTML='<p class="sub">Use the model · '+(example+1)+' of 4</p><h2>'+name+'</h2><p>'+prompt+'</p><div class="row"><button id="before" aria-pressed="true">Before</button><button id="after" aria-pressed="false">Show after</button></div><div id="question" hidden></div><div id="transfer" class="callout" hidden></div>';
+ let shown=false;
+ function flip(after){
+  scene(after);$('before').setAttribute('aria-pressed',String(!after));$('after').setAttribute('aria-pressed',String(after));
+  $('status').textContent=$('diagram').getAttribute('aria-label');
+  if(after&&!shown){
+   shown=true;$('after').textContent='After';$('question').hidden=false;
+   choices($('question'),q,opts,answer,why,()=>{
+    $('transfer').hidden=false;$('transfer').innerHTML='<b>Try it on your own</b><p>'+transfer+'</p>';
+   });
+  }
+ }
+ $('before').onclick=()=>flip(false);$('after').onclick=()=>flip(true);
+}
+const quiz=[
+ ['Identity','An atom has 8 protons, 9 neutrons and 8 electrons. Which element is it?',['Fluorine (9)','Oxygen (8)','Chlorine (17)'],1,['Nine is the neutron count. Which particles fix the element?','Eight protons identify oxygen. This isotope is oxygen-17.','Seventeen is the mass number. Only the proton count identifies the element.']],
+ ['Charge','A neutral lithium atom has 3 protons. It loses one electron. What remains?',['A helium atom','A negatively charged lithium ion','A positively charged lithium ion'],2,['The number of protons has stayed at three.','Count the charges left. There are three positives and two negatives.','Three protons and two electrons give a net charge of +1.']],
+ ['Physical change','A drop of water evaporates in a closed jar. What is in the vapour?',['H₂O molecules farther apart','Only oxygen atoms','Larger H₂O molecules'],0,['The molecules move farther apart and retain their identity.','Where would the hydrogen have gone? Check the links in each molecule.','The vapour occupies more space. What happens to the gaps?']],
+ ['Conservation','A model starts with two H₂ molecules and one O₂ molecule. Which product accounts for every atom?',['One H₂O molecule','Two H₂O molecules','Three H₂O molecules'],1,['Two H atoms and one O atom would still be unaccounted for.','Four H atoms and two O atoms appear on both sides.','You would need six H atoms and three O atoms. Count the atoms you started with.']],
+ ['Separation','A student filters a mixture of sand, water and dissolved salt. What passes through ordinary filter paper?',['Pure water','Only sand','Water and dissolved salt'],2,['Dissolved salt particles can pass through the pores.','The filter catches the sand grains. What travels through the paper?','The filtrate is a salt solution. Evaporation can leave salt behind.']]
+];
+let step=0,review=[],solved=false;
+function ticket(){
+ const el=$('ticket');
+ if(step===quiz.length){
+  el.innerHTML='<p class="sub">Your next step</p><h2>'+ (quiz.length-review.length)+' of '+quiz.length+' on the first try</h2><p>You explained all five ideas with feedback. '+(review.length?'Revisit these ideas and explain what you changed.':'Challenge a partner to find a mistake in a new particle diagram.')+'</p>'+
+   review.map(i=>'<div class="callout"><b>'+quiz[i][0]+'</b><p>'+quiz[i][4][quiz[i][3]]+'</p></div>').join('')+
+   '<p><b>One last question</b> — A friend says that a reaction must lose mass because three molecules became two. Draw a counterexample and explain it.</p><div class="row"><button id="restart">Try again</button><button class="primary" id="revisit">Return to the models</button></div>';
+  $('restart').onclick=()=>{step=0;review=[];solved=false;ticket()};$('revisit').onclick=()=>switchTo('explore');return;
+ }
+ const [label,q,opts,ans,why]=quiz[step];
+ el.innerHTML='<div class="progress">'+quiz.map((_,i)=>'<span class="'+(i<step?'done':'')+'"></span>').join('')+'</div><p class="sub">Question '+(step+1)+' of '+quiz.length+'</p><div id="item"></div><button id="continue" class="primary" hidden>'+(step===quiz.length-1?'Review my answers':'Next question →')+'</button><p class="note">You can try again after feedback. Only your first choice counts towards the score. Answers stay on this page.</p>';
+ choices($('item'),q,opts,ans,why,()=>{solved=true;$('continue').hidden=false});
+ $('item').addEventListener('click',ev=>{
+   if(ev.target.matches('button')&&!solved&&!review.includes(step))review.push(step);
+ });
+ if(solved)$('item').querySelectorAll('button')[ans].click();
+ $('continue').onclick=()=>{step++;solved=false;ticket();$('ticket').querySelector('button').focus()};
+}
+function switchTo(next){
+ mode=next;
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+ $('elements').hidden=mode!=='explore';$('matterMenu').hidden=mode!=='matter';$('board').hidden=mode==='quiz';$('ticket').hidden=mode!=='quiz';
+ ({explore,build,matter,quiz:ticket})[mode]();
+}
+$('elements').innerHTML=elements.map(([s,name],i)=>'<button aria-label="'+(i+1)+' '+name+'"><small>'+(i+1)+'</small>'+s+'</button>').join('');
+[...$('elements').children].forEach((el,i)=>el.onclick=()=>pick(i+1));
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>switchTo(b.dataset.mode));
+document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{example=Number(b.dataset.case);matter()});
+$('full').hidden=!document.fullscreenEnabled;
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('full').textContent='Use browser full screen'}};
+document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
+if(location.protocol==='file:')$('download').hidden=true;
+switchTo('explore');
+</script>
+</body></html>

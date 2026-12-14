@@ -178,4 +178,29 @@
       <p>Pitch and loudness are perceptions, while frequency and sound intensity are physical quantities. Human hearing depends on both the sound wave and the response of the ear and brain.</p>
     </subsection>
   </section>
+
+  <section xml:id="pw-pendulum-fair-test">
+    <title>Does a heavier pendulum swing faster?</title>
+    <subsection><title>Read less</title>
+      <p>One pendulum has a heavier bob and a shorter string. It finishes ten swings first. Which difference mattered? Sketch a fairer comparison.</p>
+      <p>Point to one complete oscillation. The bob travels from one side to the other and back. The time it takes is the <term>period</term>. A shorter period means more swings each minute.</p>
+    </subsection>
+    <subsection><title>Standard</title>
+      <p>Write a prediction. If we change only the mass of the bob, I expect the time for ten complete oscillations to … because …</p>
+      <p>Compare bobs of the same size and shape with different masses. Measure the length from the pivot to the centre of each bob. Keep that length and the small release angle the same. Ask your teacher to check the stand and attachments. Keep the swing path clear. Release without pushing.</p>
+      <p>Start at zero as the bob passes a mark. Count one when it next passes the mark in the same direction. Time ten complete oscillations in seconds, then divide by ten. Repeat three times for each mass. Swap roles so each partner checks the counting.</p>
+      <example><title>Can we detect a difference?</title>
+        <p>These are sample times for ten oscillations at a length of 40 cm. The 25 g bob took 12.6 s, 12.8 s and 12.7 s. The 50 g bob took 12.7 s, 12.6 s and 12.8 s.</p>
+        <p>The mean time for each set is 12.7 s, giving a period of <m>12.7/10 = 1.27</m> s. Within the precision of this test, we could not detect a change in period when we doubled the mass.</p>
+      </example>
+    </subsection>
+    <subsection><title>Go deeper</title>
+      <p>Keep one bob. Change only the length to 60 cm. Suppose ten oscillations now take 15.5 s, 15.6 s and 15.4 s. Compare the change in the mean with the spread of repeated times. Which conclusion would you defend?</p>
+      <p>Timing ten oscillations reduces the effect of starting and stopping the watch on the period you calculate. What mistake would survive every repeat if you measured the length to the bottom of the bob?</p>
+    </subsection>
+    <exercise><title>Plan the next test on your own</title>
+      <statement><p>A classmate says the release angle matters. Draw two set-ups to investigate their claim. Label what changes, what stays the same and what you measure.</p></statement>
+      <solution><p>Use the same bob and the same pivot-to-centre length. Change the release angle, release without a push and repeat the timing of ten complete oscillations for each angle. Compare the difference with the spread. A small effect may be difficult to detect with a stopwatch.</p></solution>
+    </exercise>
+  </section>
 </chapter>
