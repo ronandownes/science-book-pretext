@@ -115,3 +115,7 @@ Before substantial work, read:
 6. recent commits and current source tree.
 
 At the end of substantial work, update this status if the state changed materially and append a concise entry to `WORKLOG.md`.
+
+## 14 December 2026 · Making the model visible
+
+Inside the atom V2 adds six reusable counters under Matter → Reaction. Students account for each element before comparing the two pictures and explaining the mass. The matching exercise in Chemical World uses a fresh number of molecules and a change of state. The diagram shows an inventory of atoms, without simulating a reaction mechanism. One self-contained HTML file serves the book, the Apps catalogue and offline use. The next check is to collect a few anonymous examples of students’ explanations after the model is hidden.

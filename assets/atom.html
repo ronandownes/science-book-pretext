@@ -72,6 +72,9 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appear
 .box{max-width:740px;margin:.8rem auto 1.2rem;border:1px solid var(--line);padding:clamp(1rem,3vw,2.2rem);border-radius:12px;display:grid;gap:1.1rem}
 .progress{display:flex;gap:.42rem}.progress span{background:#dce4e7;height:5px;border-radius:4px;flex:1}.progress .done{background:var(--teal)}
 #matterMenu{margin-bottom:1rem}.key{display:inline-flex;gap:.3rem;align-items:center}
+.kit button{padding:.55rem .65rem}
+#takeH{color:#14446e;background:#e5f1fc;border-color:#225890}
+#takeO{color:#80221d;background:#fff0ee;border-color:#ab392f}
 [hidden]{display:none!important}
 @media(max-width:850px){.board{grid-template-columns:1fr}.title{gap:.9rem}nav{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}nav button{padding:.55rem .25rem;font-size:.95rem}figure svg{height:265px}.elements{grid-template-columns:repeat(10,1fr)}.elements button{display:grid;place-items:center;gap:0;line-height:1.05}.info{gap:.82rem}}
 @media(max-width:560px){body{font-size:.96rem}header{gap:.45rem}.brand{font-size:.96rem}.brand svg{width:27px;height:27px}header .row a{display:none}header button{padding:.4rem .65rem;font-size:.83rem}main{padding:.9rem 0}nav{gap:.13rem}nav button{font-size:.83rem}figure{padding:.7rem}figure svg{height:225px}.elements{gap:.25rem;grid-template-columns:repeat(5,1fr)}.elements button{font-size:1rem;display:flex;gap:.25rem;padding:.15rem}.elements small{font-size:.65rem}.stats span{font-size:.79rem}.dot{width:1.1rem;height:1.1rem;font-size:.78rem;margin-right:.12rem}.adjust{gap:.3rem}button{padding:.55rem .7rem}.info{padding:.95rem}.metrics{gap:.3rem}.title{margin-bottom:.8rem}#matterMenu{gap:.32rem}#matterMenu button{font-size:.85rem;flex:1}.stats strong{font-size:1.4rem}}
@@ -98,12 +101,12 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appear
 <div role="status" id="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></div>
 <details id="guide"><summary>Teaching notes · CW1, CW2 and CW3</summary>
 <p><b>Before showing the answer</b> ask everyone to sketch a neutral atom of oxygen. Which number fixes its identity? Ask students to defend their choice to a partner. Select oxygen, choose Build O and check the sketch and then try a different atom without help.</p>
-<p><b>In Matter</b> ask students to count each kind of atom and draw their own after-picture before revealing the model. Ask which links changed. Try the balloon if someone says a lower reading always means matter has escaped.</p>
+<p><b>In Matter</b> choose Reaction and then Arrange the six atoms. Ask students to build one molecule, pause and account for every counter left. Then ask students to count each kind of atom and draw their own after-picture before revealing the model. Ask which links changed. Try the balloon if someone says a lower reading always means matter has escaped.</p>
 <p><b>Use the exit ticket</b> to decide what to revisit. If a student confuses charge with identity, ask what stays the same when oxygen gains an electron. If they split water molecules when boiling, ask them to draw the particles in the steam and again after condensation. Ask them to revise and explain their first sketch.</p>
 <p><b>Model limits</b> Build shows particle counts for checking a prediction. Some combinations are unstable or cannot exist. In Explore, the first 20 neutral atoms are shown in their ground states, using one common isotope each. Shells represent energy levels. The circles do not show paths, true sizes or distances. Colours and symbols are labels. A change of element here selects a different example. Ordinary chemical reactions rearrange atoms without changing their nuclei.</p>
 </details>
 </main>
-<footer><span>Ronan Downes · Well Connected Science · V1.1</span><div class="row"><a id="download" href="atom.html" download="Inside-the-atom.html">Download for offline use</a><a href="https://ronandownes.github.io/science-book-pretext/specification/#CW2">CW2 and CW3</a></div></footer>
+<footer><span>Ronan Downes · Well Connected Science · V2</span><div class="row"><a href="https://ronandownes.github.io/apps/?topic=Science">Science apps</a><a id="download" href="atom.html" download="Inside-the-atom.html">Download for offline use</a><a href="https://ronandownes.github.io/science-book-pretext/specification/#CW2">CW2 and CW3</a></div></footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -274,11 +277,74 @@ const cases=[
   ['Could the surrounding air exert a larger upward force?','The extra air displaced has a mass of about 0.60 g. More upthrust reduces the reading by about 0.60 g even with all the matter still inside.','Gases have mass. Think about the mass of the surrounding air that the balloon displaces.'],
   'Use two sentences. First give the observation, then propose an explanation. What would help rule out a leak?']
 ];
+// A model of the inventory before and after the reaction, not its mechanism.
+function waterKit(onSolved){
+ const panel=$('info');
+ panel.innerHTML=`<p class="sub">Reaction · Build a model</p><h2>Six atoms. How many water molecules?</h2>
+ <p>Use every counter. Add H and O to make one H₂O group, then start the next group. Each box represents one proposed molecule.</p>
+ <div class="row kit"><button id="takeH"></button><button id="takeO"></button><button id="newGroup">New group</button></div>
+ <div class="row"><button id="checkWater" class="primary">Check my groups</button><button id="undo">Undo</button><button id="resetKit">Reset</button></div>
+ <div class="feedback" role="status" id="kitResult"></div><button id="compare" hidden class="primary">Compare before and after →</button>
+ <div><button id="backCase">Back to prediction</button></div>`;
+ let moves='';
+ function paint(){
+  const groups=moves.split('|'),count=k=>moves.split(k).length-1;
+  const h=4-count('H'),o=2-count('O'),n=groups.length,empty=groups[n-1]==='';
+  const valid=g=>g.length===3&&g.split('H').length===3&&g.includes('O');
+  let art=text(220,18,'Before',17)+pair(105,65,'H')+pair(202,65,'H')+pair(324,65,'O')
+   +'<line x1="20" y1="109" x2="420" y2="109" stroke="#bcccd0"/>'+text(220,135,'Your groups',17);
+  groups.forEach((g,i)=>{
+   const x=12+211*(i%2), y=158+72*Math.floor(i/2);
+   art+='<rect x="'+x+'" y="'+y+'" width="202" height="62" rx="9" fill="white" stroke="'+(i===n-1?'#075d56':'#b9c9d2')+'" stroke-width="'+(i===n-1?2.8:1.4)+'"/>';
+   if(!g)art+=text(x+101,y+31,'Add H or O',17,'#526974',500);
+   else if(valid(g))art+='<g transform="translate('+(x+101)+' '+(y+24)+') scale(.82)">'+water(0,0)+'</g>';
+   else [...g].forEach((k,j)=>{
+    const step=Math.min(48,180/g.length);
+    art+='<g transform="translate('+(x+101+(j-(g.length-1)/2)*step)+' '+(y+31)+') scale('+Math.min(.94,step/51)+')">'+atom(0,0,k)+'</g>';
+   });
+  });
+  const description=groups.map((g,i)=>'Group '+(i+1)+', '+(g.split('').join(' ')||'empty')).join('. ')+'. '+h+' H and '+o+' O left.';
+  draw(art,'Two H₂ and one O₂ before. '+description,'Counters left · '+h+' H and '+o+' O');
+  $('status').textContent=description;
+  for(const [k,left] of [['H',h],['O',o]]){
+   const b=$('take'+k);b.textContent='Add '+k+' · '+left+' left';b.disabled=!left;
+  }
+  $('newGroup').disabled=empty||h+o===0;
+  $('undo').disabled=$('resetKit').disabled=!moves;
+  $('compare').hidden=true;
+  const fb=$('kitResult');fb.textContent='';fb.className='feedback';
+  $('checkWater').onclick=()=>{
+   const bad=groups.findIndex(g=>g&&!valid(g));
+   if(bad!==-1){
+    const g=groups[bad],hs=g.split('H').length-1;
+    fb.textContent='Look at group '+(bad+1)+'. It has '+hs+' H and '+(g.length-hs)+' O. Each water molecule needs two H and one O. Add a counter or undo a move and try again.';
+   }else if(h+o){
+    fb.textContent=h+' H and '+o+' O still need a place. '+(empty?'Add a counter to this group.':'Start another group and account for the remaining atoms.');
+   }else{
+    fb.classList.add('good');
+    fb.textContent='You used four H and two O. Three molecules became two. Explain to a partner why the mass stayed the same.';
+    $('compare').hidden=false;
+   }
+  };
+ }
+ for(const [id,s] of [['takeH','H'],['takeO','O'],['newGroup','|']])$(id).onclick=()=>{moves+=s;paint()};
+ $('undo').onclick=()=>{moves=moves.slice(0,-1);paint()};
+ $('resetKit').onclick=()=>{moves='';paint()};
+ $('backCase').onclick=matter;
+ $('compare').onclick=onSolved;
+ paint();
+}
 function matter(){
  const [name,prompt,q,opts,answer,why,transfer]=cases[example];
  document.querySelectorAll('[data-case]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===example)));
  scene(false);
  $('info').innerHTML='<p class="sub">Use the model · '+(example+1)+' of 4</p><h2>'+name+'</h2><p>'+prompt+'</p><div class="row"><button id="before" aria-pressed="true">Before</button><button id="after" aria-pressed="false">Show after</button></div><div id="question" hidden></div><div id="transfer" class="callout" hidden></div>';
+ if(example===1){
+  const arrange=document.createElement('button');
+  arrange.id='arrange';arrange.className='primary';arrange.textContent='Arrange the six atoms';
+  arrange.onclick=()=>{waterKit(()=>{matter();$('after').click();$('before').focus()});$('takeH').focus()};
+  $('before').parentElement.before(arrange);
+ }
  let shown=false;
  function flip(after){
   scene(after);$('before').setAttribute('aria-pressed',String(!after));$('after').setAttribute('aria-pressed',String(after));
@@ -331,6 +397,17 @@ $('full').hidden=!document.fullscreenEnabled;
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('full').textContent='Use browser full screen'}};
 document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
 if(location.protocol==='file:')$('download').hidden=true;
-switchTo('explore');
+function openActivity(){
+ const section=location.hash.slice(1);
+ const which=['state','reaction','separation','buoyancy'].indexOf(section);
+ if(which>=0||section==='water'){
+  example=which>=0?which:1;
+  switchTo('matter');
+  if(section==='water')$('arrange').click();
+ }else if(['build','quiz'].includes(section))switchTo(section);
+ else {if(section==='oxygen')z=8;switchTo('explore')}
+}
+window.addEventListener('hashchange',openActivity);
+openActivity();
 </script>
 </body></html>

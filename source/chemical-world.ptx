@@ -70,14 +70,27 @@
     </subsection>
     <subsection><title>Standard</title>
       <p>If a reaction seems to lose mass, matter may have escaped as a gas. If it seems to gain mass, a reactant such as oxygen may have entered from the air. A closed system helps reveal conservation clearly.</p>
-      <p>In <url href="external/atom.html">Inside the atom</url>, choose Matter and then Reaction. Draw two hydrogen molecules and one oxygen molecule. Rearrange the four H atoms and two O atoms to make water. Compare your drawing with the model.</p>
+      <p>Place four H counters and two O counters on your desk. Make two hydrogen molecules and one oxygen molecule. Sketch the three pairs before you move them.</p>
+      <p>Now make water. How many whole water molecules can you make with those same counters? Compare your sketch with a partner’s. Test your idea in <url href="external/atom.html#water">Arrange the six atoms</url>. Try to explain your answer before you check it.</p>
       <p><m>2\mathrm{H}_2 + \mathrm{O}_2 \longrightarrow 2\mathrm{H}_2\mathrm{O}</m>. The number of molecules changes from three to two. The count of each kind of atom stays the same.</p>
     </subsection>
     <subsection><title>Go deeper</title>
-      <p>Suppose the gas from a reaction stays in a balloon attached to a flask. The balloon expands. Does a lower balance reading prove a leak? Try the Buoyancy question in the app.</p>
+      <p>Suppose the gas from a reaction stays in a balloon attached to a flask. The balloon expands. Does a lower balance reading prove a leak? Try the <url href="external/atom.html#buoyancy">balloon and balance</url> model.</p>
       <p>The balloon pushes more air aside. The surrounding air exerts a larger upward force, called <term>upthrust</term>, so the balance has less weight to support. With an extra <m>0.50</m> L of air displaced at about <m>1.2</m> g per litre, the reading falls by roughly <m>0.60</m> g. The missing reading is equivalent to the mass of the extra air displaced. No atoms need have escaped.</p>
       <p>Compare that explanation with the measurements in <xref ref="pr-conservation-mass"/>. Give one observation and two possible explanations for a fall in the reading.</p>
     </subsection>
+    <exercise xml:id="cw-keep-track">
+      <title>Can you account for every atom?</title>
+      <statement>
+        <p>Close the model. A classmate draws two water molecules after four hydrogen molecules react with two oxygen molecules. They say the missing mass turned into heat. Sketch a correction that uses every atom to make water.</p>
+        <p>Now imagine the water evaporates inside a closed jar. What would change in your sketch? What would stay the same?</p>
+      </statement>
+      <hint><p>Count H and O separately. Draw a ring around each whole molecule.</p></hint>
+      <solution>
+        <p>Eight H atoms and four O atoms make four water molecules. Two water molecules would account for only half of each kind of atom. Energy can leave as heat while we still account for every atom.</p>
+        <p>In the vapour, draw the same four water molecules farther apart. The total mass of the closed jar and its contents stays the same to the precision of a classroom balance.</p>
+      </solution>
+    </exercise>
   </section>
 
   <section xml:id="cw-acids-bases">
