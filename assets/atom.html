@@ -54,6 +54,11 @@ figcaption{text-align:center}
 details{margin-top:.9rem;padding:.75rem 0;border-top:1px solid var(--line)}
 summary{cursor:pointer;font-weight:650;color:var(--teal)}details p{max-width:83ch;margin-top:.5rem}
 footer{padding:1rem 0 2rem;border-top:1px solid var(--line)}
+select{font:inherit;border:1px solid #b6c6ca;color:var(--ink);border-radius:6px;max-width:100%;padding:.4rem;background:white;min-height:44px}
+#countsLive{font-variant-numeric:tabular-nums;font-weight:650;font-size:.96rem;line-height:1.55}
+#countsLive:empty{display:none}
+#info details{margin:0;padding:.55rem 0 0}
+#info summary{font-size:.92rem}
 .adjust{display:grid;grid-template-columns:minmax(0,1fr) 44px 60px 44px;gap:.5rem;align-items:center}
 .adjust input{width:100%;text-align:center;min-height:44px;border:1px solid var(--line);border-radius:6px;font-weight:700;appearance:textfield;-moz-appearance:textfield}
 input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
@@ -92,13 +97,13 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appear
 <div id="ticket" class="box" hidden></div>
 <div role="status" id="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></div>
 <details id="guide"><summary>Teaching notes · CW1, CW2 and CW3</summary>
-<p><b>Before showing the answer</b> ask everyone to sketch a neutral atom of oxygen. Which number fixes its identity? Ask students to defend their choice to a partner. Use Build to check the sketch and then try a different atom without help.</p>
+<p><b>Before showing the answer</b> ask everyone to sketch a neutral atom of oxygen. Which number fixes its identity? Ask students to defend their choice to a partner. Select oxygen, choose Build O and check the sketch and then try a different atom without help.</p>
 <p><b>In Matter</b> ask students to count each kind of atom and draw their own after-picture before revealing the model. Ask which links changed. Try the balloon if someone says a lower reading always means matter has escaped.</p>
 <p><b>Use the exit ticket</b> to decide what to revisit. If a student confuses charge with identity, ask what stays the same when oxygen gains an electron. If they split water molecules when boiling, ask them to draw the particles in the steam and again after condensation. Ask them to revise and explain their first sketch.</p>
-<p><b>Model limits</b> The first 20 neutral atoms are shown in their ground states, using one common isotope each. Shells represent energy levels. The circles do not show paths, true sizes or distances. Colours and symbols are labels. A change of element here selects a different example. Ordinary chemical reactions rearrange atoms without changing their nuclei.</p>
+<p><b>Model limits</b> Build shows particle counts for checking a prediction. Some combinations are unstable or cannot exist. In Explore, the first 20 neutral atoms are shown in their ground states, using one common isotope each. Shells represent energy levels. The circles do not show paths, true sizes or distances. Colours and symbols are labels. A change of element here selects a different example. Ordinary chemical reactions rearrange atoms without changing their nuclei.</p>
 </details>
 </main>
-<footer><span>Ronan Downes · Well Connected Science · V1</span><div class="row"><a id="download" href="atom.html" download="Inside-the-atom.html">Download for offline use</a><a href="https://ronandownes.github.io/science-book-pretext/specification/#CW2">CW2 and CW3</a></div></footer>
+<footer><span>Ronan Downes · Well Connected Science · V1.1</span><div class="row"><a id="download" href="atom.html" download="Inside-the-atom.html">Download for offline use</a><a href="https://ronandownes.github.io/science-book-pretext/specification/#CW2">CW2 and CW3</a></div></footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -142,7 +147,7 @@ function drawAtom(p,n,e){
   svg+=circle(dx+x,dy+y,size,proton?'#b4392c':'#636d7a')+text(dx+x,dy+y-.5,proton?'+':'0',size*1.29,'white',700);
  });
  if(num===0)svg+=text(220,190,'No nucleus',18,'#54646c');
- const desc=p+' protons, '+n+' neutrons, '+e+' electrons. Shells from the inside out: '+(levels.join(', ')||'none')+'.';
+ const desc=[p,n,e].map((v,i)=>v+' '+(v===1?labels[i].slice(0,-1):labels[i]).toLowerCase()).join(', ')+'. Shells from the inside out: '+(levels.join(', ')||'none')+'.';
  draw(svg,desc,mode==='build'?'Your particle counts · A model in progress':'Shell model · Sizes and distances are not to scale');
  $('status').textContent=(mode==='explore'?elements[z-1][1]+'. ':'')+desc;
 }
@@ -165,27 +170,48 @@ function explore(){
  '<div class="stats">'+[z,mass-z,z].map((v,i)=>'<div><strong>'+v+'</strong><span>'+dot(i)+labels[i]+'</span></div>').join('')+'</div>'+
  '<div class="metrics"><div>Shells, inside out<strong>'+s.join(' · ')+'</strong></div><div>Mass number<strong>'+z+' + '+(mass-z)+' = '+mass+'</strong></div></div>'+
  '<div class="callout"><b>Think aloud</b><p>'+(prompts[z]||'How do you know this atom is neutral? Which number tells you the element?')+'</p></div>'+
- '<div class="spread actions"><button id="prev" '+(z===1?'disabled':'')+'>← Back</button><button id="predict">Predict</button><button class="primary" id="next">'+(z===20?'Build an atom':elements[z][1]+' →')+'</button></div><div id="prediction" hidden></div>';
+ '<details><summary>Compare charge and relative mass</summary><p>Proton · charge +1, relative mass about 1.<br>Neutron · charge 0, relative mass about 1.<br>Electron · charge −1, about 1/1836 of a proton’s mass.</p><p>Nearly all the mass is in the nucleus. The mass number counts protons and neutrons.</p></details>'+
+ '<div class="spread actions"><button id="prev"  '+(z===1?'disabled':'')+'>← Back</button><button id="predict">Predict</button><button id="buildThis">Build '+symbol+'</button><button class="primary" id="next">'+(z===20?'Build an atom':elements[z][1]+' →')+'</button></div><div id="prediction" hidden></div>';
+ $('buildThis').onclick=()=>{chooseTarget(z);switchTo('build')};
  $('prev').onclick=()=>pick(z-1);$('next').onclick=()=>z===20?switchTo('build'):pick(z+1);
  $('predict').onclick=()=>{
   const box=$('prediction');box.hidden=false;
   const target=z===20?8:z+1;
-  choices(box,'How many electrons in a neutral atom of '+elements[target-1][1].toLowerCase()+' (atomic number '+target+')?',
-   [target-1,target,target+1].map(String),1,
-   ['One more proton than electron gives a positive charge.','Proton and electron counts match, so the net charge is zero.','One extra electron would give a negative charge.']);
+  const arrangement=shells(target).join(', ');
+  const alt=target===1?'2':shells(target-1).join(', ');
+  const tooMany=target===20?'2, 8, 8, 3':shells(target+1).join(', ');
+  const answers=[
+    [alt,'Add the numbers in the shells. A neutral atom needs '+target+' electrons.'],
+    [arrangement,'The counts add up to '+target+'. The charges balance.'],
+    [tooMany,'That gives one extra electron. Check the atomic number and try again.']
+  ];
+  for(let i=answers.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[answers[i],answers[j]]=[answers[j],answers[i]]}
+  choices(box,'How will the electrons be arranged in a neutral atom of '+elements[target-1][1].toLowerCase()+' (atomic number '+target+')? Start at the inner shell.',
+   answers.map(a=>a[0]),answers.findIndex(a=>a[0]===arrangement),answers.map(a=>a[1]));
   box.querySelector('button').focus();
  };
 }
 function pick(value){z=value;explore()}
 const tasks=[2,3,6,8,11,17,20];
+let targetZ=tasks[0];
+function chooseTarget(target){
+ targetZ=target;task=tasks.indexOf(target);
+ counts=[0,0,0];
+}
 function build(){
- const t=tasks[task],[sym,name,a]=elements[t-1];
- $('info').innerHTML='<p class="sub">Build '+(task+1)+' of '+tasks.length+'</p><h2>'+name+'-'+a+'</h2><p>Make a neutral atom. The atomic number is <b>'+t+'</b> and the mass number is <b>'+a+'</b>.</p>'+
+ const t=targetZ,[sym,name,a]=elements[t-1];
+ $('info').innerHTML='<div class="spread"><label for="target" class="sub">'+(task<0?'Choose an atom':'Build '+(task+1)+' of '+tasks.length)+'</label><select id="target" aria-label="Choose an atom">'+elements.map(([s,n,m],i)=>'<option value="'+(i+1)+'" '+(t===i+1?'selected':'')+'>'+n+'-'+m+'</option>').join('')+'</select></div><h2>Build '+name.toLowerCase()+'-'+a+'</h2><p>Make a neutral atom. The atomic number is <b>'+t+'</b> and the mass number is <b>'+a+'</b>.</p>'+
  labels.map((l,i)=>'<div class="adjust"><label for="num'+i+'">'+dot(i)+l+'</label><button aria-label="Remove one '+l.slice(0,-1).toLowerCase()+'" data-step="-1">−</button><input id="num'+i+'" type="number" min="0" max="'+(i===1?22:20)+'" value="'+counts[i]+'" inputmode="numeric"><button aria-label="Add one '+l.slice(0,-1).toLowerCase()+'" data-step="1">+</button></div>').join('')+
- '<div class="row actions"><button id="check" class="primary">Check my model</button><button id="hint">Hint</button><button id="clear">Clear</button></div><div id="result" class="feedback" role="status"></div><button id="another" class="primary" hidden></button>';
+ '<div id="countsLive"></div><div class="row actions"><button id="check" class="primary">Check my model</button><button id="hint">Hint</button><button id="clear">Clear</button></div><div id="result" class="feedback" role="status"></div><button id="another" class="primary" hidden></button>';
+ $('target').onchange=()=>{chooseTarget(Number($('target').value));build();$('num0').focus()};
  const inputs=[...$('info').querySelectorAll('input')];
  function update(){
   counts=inputs.map(i=>Number(i.value));drawAtom(...counts);$('result').textContent='';$('another').hidden=true;
+  const [p,n,e]=counts;
+  const charge=p-e;
+  const identity=p?elements[p-1][1]+'-'+(p+n):'No nucleus';
+  $('countsLive').textContent=identity+' · Net charge '+(charge>0?'+':'')+String(charge).replace('-','−')+(p&&charge===0?' · Neutral':'');
+  $('status').textContent+=' '+$('countsLive').textContent;
   inputs.forEach((x,i)=>{x.previousElementSibling.disabled=counts[i]<=0;x.nextElementSibling.disabled=counts[i]>=Number(x.max)});
  }
  inputs.forEach(x=>{
@@ -198,13 +224,13 @@ function build(){
  $('hint').onclick=()=>feedback('Atomic number counts protons. Mass number counts protons and neutrons together. Opposite charges must balance.');
  $('check').onclick=()=>{
   const [p,n,e]=counts;
-  if(p!==t)return feedback(p?'You have built the nucleus of '+elements[p-1][1].toLowerCase()+'. Which particle count must equal '+t+'?':'You need a nucleus. Start with the atomic number.');
+  if(p!==t)return feedback(p?'Your proton count identifies '+elements[p-1][1].toLowerCase()+'. Which particle count must equal '+t+'?':'You need a nucleus. Start with the atomic number.');
   if(p+n!==a)return feedback('You have the right element. Your mass number is '+(p+n)+'. Keep the protons and adjust the neutrons to reach '+a+'.');
-  if(e!==p)return feedback('The nucleus is right. You have '+(e>p?'more negative than positive':'more positive than negative')+' charges. How could you balance them?');
+  if(e!==p)return feedback('It is still '+name.toLowerCase()+'. You have '+(e>p?'more negative than positive':'more positive than negative')+' charges. How could you balance them?');
   feedback('Correct. '+sym+' has '+p+' protons and '+e+' electrons. Its mass number is '+(p+n)+'. Now explain which count identifies the element.',true);
-  $('another').hidden=false;$('another').textContent=task===tasks.length-1?'Use the model →':'Build '+elements[tasks[task+1]-1][1].toLowerCase()+' →';
+  $('another').hidden=false;$('another').textContent=t===20?'Use the model →':'Build '+elements[tasks.find(v=>v>t)-1][1].toLowerCase()+' →';
  };
- $('another').onclick=()=>{if(task===tasks.length-1){task=0;counts=[1,0,1];switchTo('matter')}else{task++;build();$('num0').focus()}};
+ $('another').onclick=()=>{if(t===20){targetZ=2;task=0;counts=[1,0,1];switchTo('matter')}else{targetZ=tasks.find(v=>v>t);task=tasks.indexOf(targetZ);build();$('num0').focus()}};
  update();
 }
 const atom=(x,y,k)=>circle(x,y,k==='O'?24:16,k==='O'?'#ab392f':'#e5f1fc',k==='O'?'#872d24':'#225890',2)+text(x,y,k,17,k==='O'?'white':'#14446e');
@@ -277,7 +303,7 @@ let step=0,review=[],solved=false;
 function ticket(){
  const el=$('ticket');
  if(step===quiz.length){
-  el.innerHTML='<p class="sub">Your next step</p><h2>'+ (quiz.length-review.length)+' of '+quiz.length+' on the first try</h2><p>You explained all five ideas with feedback. '+(review.length?'Revisit these ideas and explain what you changed.':'Challenge a partner to find a mistake in a new particle diagram.')+'</p>'+
+  el.innerHTML='<p class="sub">Your next step</p><h2>'+ (quiz.length-review.length)+' of '+quiz.length+' on the first try</h2><p>You answered all five questions. '+(review.length?'Revisit these ideas and explain what you changed.':'Challenge a partner to find a mistake in a new particle diagram.')+'</p>'+
    review.map(i=>'<div class="callout"><b>'+quiz[i][0]+'</b><p>'+quiz[i][4][quiz[i][3]]+'</p></div>').join('')+
    '<p><b>One last question</b> — A friend says that a reaction must lose mass because three molecules became two. Draw a counterexample and explain it.</p><div class="row"><button id="restart">Try again</button><button class="primary" id="revisit">Return to the models</button></div>';
   $('restart').onclick=()=>{step=0;review=[];solved=false;ticket()};$('revisit').onclick=()=>switchTo('explore');return;
