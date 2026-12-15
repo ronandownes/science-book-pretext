@@ -224,3 +224,9 @@ For stable official documents, a canonical source link is usually preferable to 
 - [CIAAW isotope data](https://www.ciaaw.org/isotopic-abundances.htm) for the example mass numbers in the first twenty neutral atoms.
 - [McGill WOW Lab on buoyancy](https://wowlab-blueprints.mcgill.ca/en/pdfs/buoyancy/ADDINFO_buoyancy.pdf) for the effect of displaced air on an apparent mass reading.
 - [OpenStax on oscillations](https://openstax.org/books/university-physics-volume-1/pages/15-summary) for the small-angle pendulum model.
+
+## BW1 · Animal and plant cells · 15 December 2026
+
+- [Curriculum Online, Biological world, Building blocks 1](https://www.curriculumonline.ie/junior-cycle/junior-cycle-subjects/science/expectations-for-students-learning-outcomes/strand-5-biological-world/1/1/) is the authority for the learning outcome.
+- [Ohio State University at Lima, Cell Organelles Microscopy](https://lima.osu.edu/biology-microscopy/organelles) provides separate photomicrographs of Elodea, cheek and onion for comparison. Photographs stay at the source. The four SVG models and illustrative practice counts are original to this project.
+- [Education Endowment Foundation, Using Digital Technology to Improve Learning](https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/digital) informed the use of targeted practice and feedback.

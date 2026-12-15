@@ -119,3 +119,7 @@ At the end of substantial work, update this status if the state changed material
 ## 14 December 2026 · Making the model visible
 
 Inside the atom V2 adds six reusable counters under Matter → Reaction. Students account for each element before comparing the two pictures and explaining the mass. The matching exercise in Chemical World uses a fresh number of molecules and a change of state. The diagram shows an inventory of atoms, without simulating a reaction mechanism. One self-contained HTML file serves the book, the Apps catalogue and offline use. The next check is to collect a few anonymous examples of students’ explanations after the model is hidden.
+
+## 15 December 2026 · Animal and plant cells
+
+BW1 now has a standalone chapter before Biological World. The chapter and Inside a cell share the same diagrams in `assets/cells/`. The initial three-view comparison and subsequent micrograph investigation distinguish observable features from inferred functions. The quiz separates first answers from corrections and offers parallel questions on missed ideas. Students assess their own written explanations against three criteria. No learner data is stored or submitted.

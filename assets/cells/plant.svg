@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 600"
+  width="800" height="600" role="img" aria-labelledby="plant-title plant-description">
+  <title id="plant-title">A photosynthetic plant cell</title>
+  <desc id="plant-description">A thick cell wall surrounds the thin cell membrane. Cytoplasm containing a violet nucleus, green chloroplasts with stacks and gold mitochondria with folds lies around a large central vacuole. Simplified model, not to scale.</desc>
+  <defs>
+    <radialGradient id="plant-body" cx=".35" cy=".35" r=".75">
+      <stop stop-color="#fffdf3"/>
+      <stop offset=".68" stop-color="#fff3d4"/>
+      <stop offset="1" stop-color="#fad9a0"/>
+    </radialGradient>
+    <pattern id="plant-grain" width="93" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+      <g fill="#b58040" opacity=".34">
+        <circle cx="18" cy="8" r="2"/><circle cx="30" cy="62" r="1.8"/>
+        <circle cx="41" cy="49" r="1.4"/><circle cx="48" cy="46" r="2"/>
+        <circle cx="67" cy="16" r="1.7"/><circle cx="87" cy="37" r="1.3"/>
+      </g>
+      <g fill="#fff" opacity=".9">
+        <circle cx="16" cy="30" r="3.5"/><circle cx="58" cy="25" r="2"/>
+        <circle cx="68" cy="56" r="3"/>
+      </g>
+    </pattern>
+    <radialGradient id="plant-violet" cx=".33" cy=".24" r=".77">
+      <stop stop-color="#f0e2ff"/>
+      <stop offset=".6" stop-color="#c5a5eb"/>
+      <stop offset="1" stop-color="#9072c4"/>
+    </radialGradient>
+    <radialGradient id="plant-plum" cx=".31" cy=".25" r=".74">
+      <stop stop-color="#b381de"/>
+      <stop offset="1" stop-color="#644298"/>
+    </radialGradient>
+    <g id="plant-nuclear">
+      <ellipse rx="101" ry="90" fill="url(#plant-violet)" stroke="#4e357a" stroke-width="4"/>
+      <ellipse rx="94" ry="83" fill="none" stroke="#fdf5ff" stroke-width="2.5" opacity=".75"/>
+      <g fill="none" stroke="#7353a3" stroke-width="4" stroke-linecap="round" opacity=".52">
+        <path d="M-65 -27Q-56 -54 -29 -48T10 -55Q27 -70 43 -50"/>
+        <path d="M-75 9C-52 15 -63 -24 -34 -19S-5 -9 3 -28"/>
+        <path d="M-54 42Q-35 47 -30 29T-13 12"/>
+        <path d="M74 -11Q52 -22 52 -3T55 27Q60 47 35 46T-1 60"/>
+      </g>
+      <g fill="#7953af" opacity=".55">
+        <circle cx="-30" cy="-35" r="4"/><circle cx="-46" cy="7" r="5"/>
+        <circle cx="-17" cy="-4" r="3"/><circle cx="40" cy="-31" r="4"/>
+        <circle cx="-19" cy="49" r="5"/><circle cx="1" cy="39" r="3"/>
+        <circle cx="71" cy="17" r="4"/>
+      </g>
+      <circle cx="20" cy="5" r="25" fill="url(#plant-plum)" stroke="#624593" stroke-width="3"/>
+      <path d="M-83 -29Q-63 -63 -34 -67" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".67"/>
+    </g>
+    <linearGradient id="plant-gold" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#fff5a4"/><stop offset=".5" stop-color="#ffce55"/>
+      <stop offset="1" stop-color="#ed8a1d"/>
+    </linearGradient>
+    <g id="plant-respiration">
+      <path d="M-47 -3C-45 -25 -19 -28 0 -21S28 -19 40 -10C57 4 41 25 19 23S-5 14 -23 17C-40 20 -49 9 -47 -3Z"
+        fill="url(#plant-gold)" stroke="#99480e" stroke-width="3.8"/>
+      <path d="M-39 -2Q-37 -14 -29 -15C-24 -16 -28 8 -22 8S-19 -15 -13 -15S-10 5 -4 5S1 -10 6 -9S7 11 13 12S19 -6 24 -5S23 16 31 12Q37 10 36 4"
+        fill="none" stroke="#a64b0b" stroke-width="4.3" stroke-linecap="round"/>
+    </g>
+    <linearGradient id="plant-wall" x1="0" y1="0" x2=".55" y2="1">
+      <stop stop-color="#eff8cd"/><stop offset=".48" stop-color="#d5eda3"/>
+      <stop offset="1" stop-color="#aacd65"/>
+    </linearGradient>
+    <pattern id="plant-fibres" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M2 0V10" stroke="#668133" stroke-width="2" opacity=".27"/>
+    </pattern>
+    <radialGradient id="plant-water" cx=".36" cy=".35" r=".75">
+      <stop stop-color="#ecfeff"/><stop offset=".55" stop-color="#b8eff4"/>
+      <stop offset="1" stop-color="#7ed3df"/>
+    </radialGradient>
+    <linearGradient id="plant-leaf" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#d7f499"/><stop offset=".5" stop-color="#87d969"/>
+      <stop offset="1" stop-color="#44a556"/>
+    </linearGradient>
+    <g id="plant-stack" stroke-linecap="round" stroke="#0f6941" stroke-width="4.5">
+      <path d="M-7 -10H7M-7 -3H7M-7 4H7M-7 11H7"/>
+    </g>
+    <g id="plant-photosynthesis">
+      <ellipse rx="54" ry="28" fill="url(#plant-leaf)" stroke="#165832" stroke-width="3.6"/>
+      <ellipse rx="48" ry="22" fill="none" stroke="#edffb7" stroke-width="2" opacity=".8"/>
+      <path d="M-28 1H-10L10 -5H24" stroke="#146a35" stroke-width="2.6" fill="none"/>
+      <use xlink:href="#plant-stack" transform="translate(-26 -2) scale(.9)"/>
+      <use xlink:href="#plant-stack" transform="translate(0 3) scale(1.13)"/>
+      <use xlink:href="#plant-stack" transform="translate(25 -2) scale(.95)"/>
+    </g>
+    <path id="plant-exterior" d="M80 122Q42 126 38 171L31 404C30 451 50 470 89 474Q380 496 705 479C742 477 764 456 764 417L760 154Q759 109 707 106Q396 94 80 122Z"/>
+    <path id="plant-outline" d="M84 140Q59 142 58 174L50 402C50 440 60 453 94 455Q382 477 703 460C731 458 745 444 745 416L741 156Q739 125 705 125Q394 113 84 140Z"/>
+  </defs>
+  <rect width="800" height="600" fill="#fff"/>
+  <g id="part-wall">
+    <use xlink:href="#plant-exterior" fill="url(#plant-wall)" stroke="#45682b" stroke-width="4"/>
+    <use xlink:href="#plant-exterior" fill="url(#plant-fibres)"/>
+  </g>
+  <g id="part-cytoplasm">
+    <use xlink:href="#plant-outline" fill="url(#plant-body)"/>
+    <use xlink:href="#plant-outline" fill="url(#plant-grain)"/>
+  </g>
+  <g id="part-membrane">
+    <use xlink:href="#plant-outline" fill="none" stroke="#164a68" stroke-width="6.5"/>
+    <use xlink:href="#plant-outline" fill="none" stroke="#80c6d6" stroke-width="1.7"/>
+  </g>
+  <g id="part-vacuole">
+    <path d="M167 223C213 208 253 222 307 211S387 179 460 185S573 194 616 190C665 186 659 230 653 264C647 301 663 339 613 354C572 366 536 398 474 396S357 400 299 397C269 396 263 381 256 342C248 298 221 278 179 270C138 262 134 234 167 223Z"
+      fill="url(#plant-water)" stroke="#247f94" stroke-width="3.5"/>
+    <path d="M172 233C220 218 262 234 315 220S394 188 452 195" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".8"/>
+    <path d="M494 196L537 199" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".8"/>
+  </g>
+  <g id="part-nucleus">
+    <use xlink:href="#plant-nuclear" transform="translate(163 354) rotate(-16) scale(0.84)"/>
+  </g>
+  <g id="part-mitochondrion">
+    <use xlink:href="#plant-respiration" transform="translate(293 174) rotate(3) scale(0.84)"/>
+    <use xlink:href="#plant-respiration" transform="translate(515 433) rotate(-9) scale(0.86)"/>
+    <use xlink:href="#plant-respiration" transform="translate(631 408) rotate(-19) scale(0.93)"/>
+  </g>
+  <g id="part-chloroplast">
+    <use xlink:href="#plant-photosynthesis" transform="translate(164 176) rotate(-7) scale(0.93)"/>
+    <use xlink:href="#plant-photosynthesis" transform="translate(92 242) rotate(-76) scale(0.88)"/>
+    <use xlink:href="#plant-photosynthesis" transform="translate(429 154) rotate(-9) scale(0.82)"/>
+    <use xlink:href="#plant-photosynthesis" transform="translate(567 159) rotate(5) scale(0.9)"/>
+    <use xlink:href="#plant-photosynthesis" transform="translate(701 227) rotate(69) scale(0.9)"/>
+    <use xlink:href="#plant-photosynthesis" transform="translate(700 332) rotate(105) scale(0.93)"/>
+    <use xlink:href="#plant-photosynthesis" transform="translate(377 432) rotate(3) scale(0.94)"/>
+    <use xlink:href="#plant-photosynthesis" transform="translate(262 433) rotate(-3) scale(0.76)"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="bold" text-anchor="middle" fill="#143044">
+    <g id="label-wall">
+      <path d="M107 67L107 129" stroke="#fff" stroke-width="6" fill="none"/>
+      <path d="M107 67L107 129" stroke="#143044" stroke-width="2.7" fill="none"/>
+      <circle cx="107" cy="129" r="6" fill="#143044" stroke="#fff" stroke-width="2.4"/>
+      <rect x="7.5" y="8" width="199" height="60" rx="12" fill="#fff" fill-opacity="0" pointer-events="all"/>
+      <text x="107" y="48">Cell wall</text>
+    </g>
+    <g id="label-membrane">
+      <path d="M391 67L391 124" stroke="#fff" stroke-width="6" fill="none"/>
+      <path d="M391 67L391 124" stroke="#143044" stroke-width="2.7" fill="none"/>
+      <circle cx="391" cy="124" r="6" fill="#143044" stroke="#fff" stroke-width="2.4"/>
+      <rect x="234.5" y="8" width="313" height="60" rx="12" fill="#fff" fill-opacity="0" pointer-events="all"/>
+      <text x="391" y="48">Cell membrane</text>
+    </g>
+    <g id="label-cytoplasm">
+      <path d="M676 67L676 166" stroke="#fff" stroke-width="6" fill="none"/>
+      <path d="M676 67L676 166" stroke="#143044" stroke-width="2.7" fill="none"/>
+      <circle cx="676" cy="166" r="6" fill="#143044" stroke="#fff" stroke-width="2.4"/>
+      <rect x="564" y="8" width="224" height="60" rx="12" fill="#fff" fill-opacity="0" pointer-events="all"/>
+      <text x="676" y="48">Cytoplasm</text>
+    </g>
+    <g id="label-nucleus">
+      <path d="M130 533L130 372" stroke="#fff" stroke-width="6" fill="none"/>
+      <path d="M130 533L130 372" stroke="#143044" stroke-width="2.7" fill="none"/>
+      <circle cx="130" cy="372" r="6" fill="#143044" stroke="#fff" stroke-width="2.4"/>
+      <rect x="22" y="526" width="216" height="60" rx="12" fill="#fff" fill-opacity="0" pointer-events="all"/>
+      <text x="130" y="566">Nucleus</text>
+    </g>
+    <g id="label-chloroplast">
+      <path d="M367 533L367 446" stroke="#fff" stroke-width="6" fill="none"/>
+      <path d="M367 533L367 446" stroke="#143044" stroke-width="2.7" fill="none"/>
+      <circle cx="367" cy="446" r="6" fill="#143044" stroke="#fff" stroke-width="2.4"/>
+      <rect x="251.5" y="526" width="231" height="60" rx="12" fill="#fff" fill-opacity="0" pointer-events="all"/>
+      <text x="367" y="566">Chloroplast</text>
+    </g>
+    <g id="label-mitochondrion">
+      <path d="M636 533L636 419" stroke="#fff" stroke-width="6" fill="none"/>
+      <path d="M636 533L636 419" stroke="#143044" stroke-width="2.7" fill="none"/>
+      <circle cx="636" cy="419" r="6" fill="#143044" stroke="#fff" stroke-width="2.4"/>
+      <rect x="492.5" y="526" width="287" height="60" rx="12" fill="#fff" fill-opacity="0" pointer-events="all"/>
+      <text x="636" y="566">Mitochondrion</text>
+    </g>
+    <g id="label-vacuole">
+      <rect x="265.5" y="262" width="367" height="60" rx="12" fill="#fff" fill-opacity="0" pointer-events="all"/>
+      <text x="449" y="302">Large central vacuole</text>
+    </g>
+  </g>
+</svg>

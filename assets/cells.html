@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside a cell · BW1 · Well Connected Science</title>
+<style>
+:root{--ink:#143044;--soft:#516975;--teal:#08665d;--foam:#edf7f4;--line:#cbdcda;--amber:#824105}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:white;font:1rem/1.53 system-ui,"Segoe UI",sans-serif}
+a{color:var(--teal);text-underline-offset:.2em}
+button,.button{font:inherit;font-weight:600;cursor:pointer;line-height:1.28;min-height:44px;background:white;border:1px solid #acc3c3;padding:.65rem .95rem;border-radius:.5rem;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
+button:hover:enabled,.button:hover{border-color:var(--teal);background:var(--foam)}
+button[aria-pressed=true],.primary,.button.primary{color:white;background:var(--teal);border-color:var(--teal)}
+button[aria-pressed=true]:hover:enabled,.primary:hover:enabled,.button.primary:hover{background:#064d46}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #226db0;outline-offset:3px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,4vw,2.85rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.65rem,3vw,2.1rem);letter-spacing:-.018em}
+h3{font-size:1.35rem}
+.wrap{width:min(1060px,93%);margin:auto}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
+.spread{justify-content:space-between}
+header{padding:1.25rem 0 0}
+.identity{display:flex;gap:.85rem;align-items:center}
+.kicker,.sub{font-size:.77rem;line-height:1.3;text-transform:uppercase;letter-spacing:.11em;font-weight:700;color:var(--teal)}
+.kicker{margin-bottom:.22rem}
+.back{font-weight:600;font-size:.95rem}
+nav{display:flex;gap:clamp(1rem,4vw,3rem);margin-top:1.1rem;border-bottom:1px solid var(--line)}
+nav a{font-weight:600;padding:.75rem .16rem .65rem;text-decoration:none;color:var(--soft);border-bottom:3px solid transparent}
+nav a:hover,nav a[aria-current]{color:var(--teal);border-color:var(--teal)}
+main{padding:1.6rem 0 2rem;min-height:58vh}
+.split{display:grid;grid-template-columns: minmax(0,1.8fr) minmax(285px,1fr);gap:clamp(1rem,3.8vw,3rem);align-items:start}
+.toggles{gap:.4rem}
+.toggles button{padding:.52rem .88rem;font-size:.95rem}
+.muted,figcaption,footer{font-size:.9rem;color:var(--soft)}
+#diagram{margin:1rem 0 .45rem}
+svg{display:block;width:100%;height:auto}
+.identity svg{width:3.2rem}
+#diagram [id^="label-"],#diagram [id^="part-"]{cursor:pointer}
+#diagram [id^="label-"]:hover rect{fill:#e2f1ec;fill-opacity:1}
+#diagram [id^="label-"][aria-pressed=true] rect{fill:var(--teal);fill-opacity:1}
+#diagram [id^="label-"][aria-pressed=true] text{fill:white}
+#diagram [id^="label-"][aria-pressed=true] circle{fill:var(--teal);r:9px}
+#diagram [id^="label-"]:focus-visible{outline:none}
+#diagram [id^="label-"]:focus-visible rect{stroke:#1559ad;stroke-width:4px}
+#diagram .marked{filter:drop-shadow(0 0 4px #0f7065)}
+figcaption{text-align:center}
+.flow>*+*{margin-top:1rem}
+.flow>p+p{margin-top:.7rem}
+.note{border-top:4px solid var(--teal);background:var(--foam);padding:1.5rem;border-radius:0 0 .65rem .65rem}
+.note hr{margin:1.2rem 0;border:none;border-top:1px solid var(--line)}
+.note details{background:white;border-radius:.42rem;padding:.65rem .8rem}
+summary{cursor:pointer;color:var(--teal);font-weight:650}
+details p{margin-top:.65rem}
+#nextPart{margin-top:.8rem}
+.narrow{max-width:730px;margin:0 auto}
+.callout{padding:1rem 1.15rem;border-left:4px solid var(--teal);background:var(--foam);border-radius:0 .4rem .4rem 0}
+.callout:empty{display:none}
+.callout.retry{color:#673707;background:#fff5e3;border-color:#b06615}
+#views{max-width:660px;margin:1.3rem auto .3rem}
+#views.mono{filter:grayscale(1)}
+.centre{justify-content:center;text-align:center}
+.options{display:grid;gap:.65rem;counter-reset:answer}
+.options button{counter-increment:answer;justify-content:flex-start;gap:.8rem;text-align:left;line-height:1.45;font-weight:500;min-height:3.6rem}
+.options button::before{content:counter(answer,upper-alpha);display:inline-grid;place-items:center;flex:none;border-radius:100%;width:1.9em;height:1.9em;background:#edf2f4;font-size:.9em;font-weight:700}
+#case .options button:not(.correct):not(.miss)::before{display:none}
+.options button.correct{border-color:var(--teal);background:var(--foam)}
+.options button.correct::before{content:"✓";background:var(--teal);color:white}
+.options button.miss{background:#fffaf0;color:var(--amber);border-color:#d6ab72}
+.options button.miss::before{content:"×";background:#fce7c5}
+progress{accent-color:var(--teal);height:.55rem;width:100%;display:block}
+#summary ul{padding-left:1.15rem}
+label{display:block;font-weight:600}
+textarea{width:100%;min-height:8rem;border:1px solid #92afb3;border-radius:.45rem;color:var(--ink);font:inherit;padding:.8rem;resize:vertical;display:block;margin-top:.4rem}
+input[type=checkbox]{width:1.2rem;height:1.2rem;accent-color:var(--teal);flex-shrink:0}
+.checklist label{display:flex;align-items:start;gap:.5rem;margin:.5rem 0;font-weight:500}
+footer{padding:1.2rem 0 1.5rem;border-top:1px solid var(--line)}
+footer details{max-width:760px;margin-top:1rem}
+footer button{font-size:.88rem}
+@media(max-width:800px){
+.split{grid-template-columns:1fr}
+.wrap{max-width:650px}
+header{padding-top:.8rem}
+main{padding-top:1.15rem}
+nav{justify-content:space-between;gap:.25rem;margin-top:.55rem}
+nav a{font-size:.95rem}
+.note{padding:1.15rem}
+.identity svg{width:2.55rem}
+.identity{gap:.55rem}
+#diagram{max-width:530px;margin:.8rem auto .45rem}
+}
+@media(max-width:540px){
+body{font-size:.96rem}
+.wrap{width:92%}
+.back,.muted,figcaption,.toggles button{font-size:.86rem}
+.back{margin-top:.12rem}
+.kicker,.sub{font-size:.72rem}
+.toggles button{padding:.52rem .61rem}
+nav a{font-size:.89rem}
+.note{padding:1rem}
+.options button{padding:.7rem}
+#diagram{margin-inline:-.24rem}
+}
+@media(max-width:365px){
+nav a{font-size:.8rem}
+.toggles button{font-size:.81rem;padding:.45rem}
+}
+@media print{nav,button,footer,.button,.back{display:none} .note{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="row spread">
+    <div class="identity">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 22Q14 2 38 6C61 9 66 40 49 53Q27 67 11 50Q1 40 6 22Z" fill="#e4f4eb" stroke="#12685c" stroke-width="2.7"/><ellipse cx="25" cy="33" rx="12" ry="11" fill="#ccb4ec" stroke="#765793" stroke-width="2"/><circle cx="27" cy="34" r="4" fill="#765793"/><g stroke="#c06c18" stroke-width="2.2" fill="#ffcf73"><ellipse cx="44" cy="23" rx="7" ry="3.6" transform="rotate(32 44 23)"/><ellipse cx="41" cy="44" rx="7" ry="3.6" transform="rotate(-32 41 44)"/></g></svg>
+      <div><p class="kicker">Well Connected Science · BW1</p><h1>Inside a cell</h1></div>
+    </div>
+    <a class="back" href="../bw-cells.html">← Animal and plant cells</a>
+  </div>
+  <nav aria-label="Activities"><a href="#explore">Explore</a><a href="#investigate">Investigate</a><a href="#check">Check</a><a href="#explain">Explain</a></nav>
+</header>
+<main>
+<noscript><p>This activity needs JavaScript. The chapter has labelled models, questions and worked explanations.</p></noscript>
+<section data-panel="explore" aria-label="Explore a cell" class="split" hidden>
+ <div>
+   <div class="row spread toggles">
+     <div class="row toggles" role="group" aria-label="Choose a model">
+       <button id="plant" aria-pressed="true">Leaf cell</button>
+       <button id="animal" aria-pressed="false">Animal cell</button>
+     </div>
+     <button id="mask">Hide labels</button>
+   </div>
+   <figure><div id="diagram">Loading the cell model…</div><figcaption id="caption">Choose a part or its label. Use Tab and Enter on a keyboard.</figcaption></figure>
+ </div>
+ <div>
+   <div id="notes" class="flow note" aria-live="polite"></div>
+   <div class="row spread"><button id="nextPart">Next part →</button><a href="#investigate">Investigate the drawings</a></div>
+ </div>
+</section>
+<section data-panel="investigate" aria-labelledby="puzzle" class="narrow flow" hidden>
+ <p class="sub">Compare the evidence</p>
+ <h2 id="puzzle">Which two came from plants?</h2>
+ <p>These are drawings of cells from the inner skin of an onion bulb, a cheek and a green leaf. What can you see in two views that you cannot see in the third?</p>
+ <figure><div id="views"></div><figcaption>Simplified views at different scales</figcaption></figure>
+ <div class="row centre"><button id="mono" aria-pressed="false">Hide colour</button></div>
+ <div class="flow" id="case"></div>
+ <div id="evidence" class="callout" role="status"></div>
+ <div class="row"><button id="restartCase" hidden>Start again</button><a href="#check" class="button primary" id="caseNext" hidden>Try the quiz →</a></div>
+</section>
+<section data-panel="check" aria-label="Check your understanding" class="narrow flow" hidden>
+ <div id="question" class="flow">
+   <div class="row spread"><p class="sub" id="counter"></p><span id="running" class="muted"></span></div>
+   <progress id="progress" value="0" max="6" aria-label="Questions completed"></progress>
+   <h2 id="stem" tabindex="-1"></h2>
+   <p class="muted">Decide why before choosing. If you miss one, use the clue and try again.</p>
+   <div id="answers" class="options"></div>
+   <div id="feedback" role="status" class="callout"></div>
+   <button id="next" class="primary" hidden>Next question →</button>
+ </div>
+ <div id="summary" class="flow" hidden></div>
+</section>
+<section data-panel="explain" aria-labelledby="transfer" class="narrow flow" hidden>
+ <p class="sub">Exit ticket · work independently</p>
+ <h2 id="transfer">Which cells could absorb more?</h2>
+ <p>Some cells lining the small intestine have thousands of short projections on the side facing the digested food. Other cells have a smooth surface. Both take up dissolved nutrients.</p>
+ <p><strong>Assume the same supply of nutrients and the same time for absorption. Make a prediction and explain it.</strong></p>
+ <label for="reason">Write your explanation or say it to a partner.</label>
+ <textarea id="reason" placeholder="I predict … because …" autocomplete="off"></textarea>
+ <button id="compare" class="primary">Compare my reasoning</button>
+ <div id="model" class="flow" hidden>
+   <div class="callout"><strong>One possible explanation</strong><p>The cells with projections could absorb more. The projections increase the area of membrane facing the food. More dissolved nutrients can cross at the same time if enough nutrients and transport proteins are available.</p></div>
+   <h3>Which points did you explain?</h3>
+   <div class="checklist">
+    <label><input type="checkbox">I identified the cells with projections.</label>
+    <label><input type="checkbox">I explained what happens to the membrane area.</label>
+    <label><input type="checkbox">I linked the extra area to the uptake of nutrients.</label>
+   </div>
+   <p id="reflection" role="status"></p>
+   <button id="revise">Hide the model and revise</button>
+ </div>
+</section>
+</main>
+<footer>
+  <div class="row spread"><span>Answers stay in this tab. Reloading clears your work.</span><button id="offline" hidden>Save an offline copy</button></div>
+  <details><summary>Teaching notes</summary>
+   <p>Start in Investigate with colour hidden. Give everyone a minute to choose two letters and jot down a reason. Ask partners to point to a feature they agree on before they choose the evidence.</p>
+   <p>If pupils reject the onion because they see no green discs, compare the wall and membrane in Explore. Ask whether a root needs chloroplasts underground. If the class already explains this well, move straight to the unfamiliar case in Explain.</p>
+   <p>Ask students to show you their first answers and use these to decide what to revisit. Corrections show how students used a clue. Ask for the same reasoning tomorrow with a fresh example and no labels. The app collects no names and sends no answers to a teacher.</p>
+  </details>
+</footer>
+</div>
+<template id="art"></template>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const pages = ['explore','investigate','check','explain'];
+function showPage(){
+  const page = pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'explore';
+  for(const a of document.querySelectorAll('nav a')){
+    if(a.hash==='#'+page) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  }
+  for(const panel of document.querySelectorAll('[data-panel]')) panel.hidden=panel.dataset.panel!==page;
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',showPage);
+showPage();
+const parts={
+ wall:['Cell wall','Strong cellulose fibres form a layer outside the membrane. They resist stretching when water enters, helping the cell stay firm.','Does the wall decide which dissolved substances enter the cell?','Many small substances pass through the wall. The membrane just inside it controls entry.'],
+ membrane:['Cell membrane','A thin, flexible layer surrounds the cell contents. It allows some substances through more readily than others.','Where would you look for this in a leaf cell?','Trace the thin line just inside the thick cell wall. In an animal cell the membrane is the outside boundary.'],
+ cytoplasm:['Cytoplasm','The material between the nucleus and the cell membrane includes a water-rich jelly. Dissolved substances move through it and react.','Where does the breakdown of glucose begin?','Its first steps happen in the cytoplasm. Much of the rest of aerobic respiration takes place in mitochondria.'],
+ nucleus:['Nucleus','In most animal and plant cells the nucleus contains most of the DNA. Its genes carry instructions for making proteins that the cell needs.','Could you use a nucleus alone to identify an animal cell?','Both models have one. A nucleus alone cannot distinguish the two. Some cells, such as mature human red blood cells, lack a nucleus.'],
+ mitochondrion:['Mitochondrion','Folds increase the area of the inner membrane. Many reactions of aerobic respiration take place here, releasing usable energy from food.','Why would a heart muscle cell have many mitochondria?','Its repeated contractions need a continuous supply of usable energy. Mitochondria is the plural of mitochondrion.'],
+ chloroplast:['Chloroplast','Chlorophyll in the membranes inside a chloroplast absorbs light. The cell uses this energy to make sugars during photosynthesis.','Would you expect these in the inner skin of an onion bulb?','Usually no. Little light reaches the inner layers of a bulb. The cells can receive sugars made in green leaves.'],
+ vacuole:['Large central vacuole','This compartment holds watery cell sap. As water enters, the contents press against the cell wall, helping to keep the cell firm.','How can a leaf droop if its cells still have walls?','Cells lose water and the pressure against the walls falls. Many cells become less firm, so the leaf droops.']
+};
+const models={plant:['wall','membrane','cytoplasm','nucleus','chloroplast','mitochondrion','vacuole'],animal:['membrane','cytoplasm','nucleus','mitochondrion']};
+let species='plant', selected='wall', masked=false;
+const pictures={};
+function selectPart(key){
+  selected=key;
+  const keys=models[species];
+  keys.forEach(k=>{
+    const label=$('label-'+k);
+    if(label) label.setAttribute('aria-pressed',String(k===selected));
+    $('part-'+k)?.classList.toggle('marked',k===selected);
+  });
+  const [name,info,prompt,answer]=parts[key];
+  const shared=models.animal.includes(key);
+  const title=shared?'In both models':'In this leaf cell';
+  const position=keys.indexOf(key)+1;
+  $('notes').innerHTML='<p class="sub">'+title+' · '+position+' of '+keys.length+'</p><h2>'+name+'</h2><p>'+info+'</p><hr><h3>Think it through</h3><p>'+prompt+'</p><details><summary>Check your idea</summary><p>'+answer+'</p></details>';
+}
+function drawModel(){
+  const keys=models[species];
+  for(const key of Object.keys(models)) $(key).setAttribute('aria-pressed',String(key===species));
+  $('mask').textContent=masked?'Show labels':'Hide labels';
+  const host=$('diagram');
+  if(pictures[species]){
+    const svg=pictures[species].cloneNode(true);
+    svg.setAttribute('role','group');
+    svg.removeAttribute('aria-labelledby');
+    svg.setAttribute('aria-label',species==='plant'?'Leaf cell model':'Animal cell model');
+    svg.querySelector('desc')?.remove();
+    host.replaceChildren(svg);
+    keys.forEach((key,i)=>{
+      const label=$('label-'+key);
+      const text=masked?String.fromCharCode(65+i):parts[key][0];
+      label.querySelector('text').textContent=text;
+      label.setAttribute('aria-label',masked?'Identify part '+text:text);
+      label.setAttribute('tabindex','0');
+      label.setAttribute('role','button');
+      label.onkeydown=e=>{
+        if(e.key==='Enter'||e.key===' '){e.preventDefault();selectPart(key);}
+      };
+      label.onclick=$('part-'+key).onclick=()=>selectPart(key);
+    });
+  }else{
+    host.innerHTML='<img style="width:100%" src="cells/'+species+'.svg" alt="Open the online activity to see the interactive model."><div class="row"></div>';
+    for(const key of keys){
+      const b=document.createElement('button');
+      b.textContent=parts[key][0]; b.onclick=()=>selectPart(key);
+      host.lastChild.append(b);
+    }
+    $('mask').hidden=true;
+  }
+  $('caption').textContent=masked?'Name a part and give its job. Select its letter to check.':'Select a part or its label. On a keyboard use Tab and Enter.';
+  if(masked){
+    selected=null;
+    $('notes').innerHTML='<p class="sub">Recall</p><h2>Can you name each part?</h2><p>Choose a letter. Before you select it, say what the part does and how its structure helps.</p>';
+  }else selectPart(keys.includes(selected)?selected:keys[0]);
+}
+for(const key of Object.keys(models)) $(key).onclick=()=>{species=key;drawModel();};
+$('mask').onclick=()=>{masked=!masked;drawModel();};
+$('nextPart').onclick=()=>{const keys=models[species];selectPart(keys[(keys.indexOf(selected)+1)%keys.length]);};
+
+// Each response carries a reason or a hint. Correct positions are shuffled.
+function shuffled(items){
+  const values=items.slice();
+  for(let i=values.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [values[i],values[j]]=[values[j],values[i]];
+  }
+  return values;
+}
+function choices(target, options, feedback, result){
+  target.replaceChildren();
+  feedback.textContent='';
+  const buttons=[];
+  for(const [text,help] of shuffled(options)){
+    const b=document.createElement('button');
+    b.textContent=text;
+    b.onclick=()=>{
+      const right=text===options[0][0];
+      b.className=right?'correct':'miss';
+      b.disabled=true;
+      if(right) for(const btn of buttons) btn.disabled=true;
+      feedback.className='callout'+(right?'':' retry');
+      feedback.textContent=(right?'Yes. ':'Try again. ')+help;
+      result(right);
+      if(feedback.getBoundingClientRect().bottom>innerHeight) feedback.scrollIntoView({block:'nearest'});
+    };
+    target.append(b);buttons.push(b);
+  }
+}
+const investigation=[
+ ['Choose a pair.',[
+  ['A and C','Both show neighbouring compartments with firm outlines. Now decide what those outlines tell you.'],
+  ['A and B','Compare the green discs in C with a green leaf. What other feature connects C to one of the others?'],
+  ['B and C','A lack of green colour alone is weak evidence. Which two drawings show a repeating network of walls?']
+ ]],
+ ['Which observation best supports your choice?',[
+  ['Both show adjoining compartments with distinct walls.','In this comparison, walls distinguish the two plant specimens from cheek cells. Which plant specimen was exposed to light?'],
+  ['The cells look about the same size.','These drawings use different scales. Look at the boundaries between neighbours.'],
+  ['Both show small dark shapes inside the cells.','Many animal cells also have a visible nucleus. What separates one cell from its neighbour?']
+ ]],
+ ['A has no visible green discs. How could it still be from a plant?',[
+  ['The inner skin of a bulb gets little light and usually has no chloroplasts.','A is onion bulb, B is cheek and C is green leaf. A and C have walls. Only C shows chloroplasts. Now explain why both A and C still need to respire.'],
+  ['A must be from the cheek because every plant cell is green.','Think of the white layers of an onion and the green leaves above them. Which part receives light?'],
+  ['The cell wall in A takes over photosynthesis.','A wall supports a cell. Photosynthesis needs a pigment that absorbs light. Does every part of a plant receive light?']
+ ]]
+];
+function investigate(step){
+  $('caseNext').hidden=true;
+  $('restartCase').hidden=step===0;
+  $('case').innerHTML='<p class="sub">Decision '+(step+1)+' of 3</p><h3 tabindex="-1">'+investigation[step][0]+'</h3><div class="options"></div>';
+  choices($('case').querySelector('.options'),investigation[step][1],$('evidence'),right=>{
+    if(!right)return;
+    if(step===1 && $('views').classList.contains('mono')) $('mono').click();
+    $('caseNext').hidden=false;
+    const final=step===investigation.length-1;
+    $('caseNext').textContent=final?'Try the quiz →':'Next decision →';
+    $('caseNext').onclick=final?null:event=>{
+      event.preventDefault();
+      investigate(step+1);
+      $('case').querySelector('h3').focus({preventScroll:true});
+      $('views').scrollIntoView({block:'start'});
+    };
+  });
+}
+$('restartCase').onclick=()=>investigate(0);
+$('mono').onclick=()=>{
+  const mono=$('views').classList.toggle('mono');
+  $('mono').textContent=mono?'Show colour':'Hide colour';
+  $('mono').setAttribute('aria-pressed',String(mono));
+};
+investigate(0);
+
+// Paired questions let a student revisit a missed idea in another context.
+const bank=[
+ {topic:'Wall and membrane', versions:[
+  ['A dissolved substance passes through a leaf cell’s wall. What still controls its entry into the cytoplasm?',[
+   ['Cell membrane','The thin layer inside the wall is selective. Some substances can cross more easily than others.'],
+   ['Cell wall','The substance has already crossed the wall. Look for a second boundary just inside it.'],
+   ['Vacuole','The vacuole stores cell sap inside the cell. Which structure surrounds all the cell contents?']
+  ]],
+  ['An animal cell has no wall. Why do some substances still cross its boundary more easily than others?',[
+   ['Its membrane is selective.','The membrane is present in both cells. A wall gives extra support in plants.'],
+   ['Its nucleus forms an outer layer.','The nucleus lies inside the cell. Think about the thin layer at the edge.'],
+   ['Its cytoplasm forms a hard shell.','The cytoplasm contains a water-rich jelly. What holds it inside?']
+  ]]
+ ]},
+ {topic:'Evidence from the image',versions:[
+  ['You see a dark oval inside a cell. You cannot distinguish a wall. Which conclusion is justified?',[
+   ['The oval may be a nucleus. I need more evidence to identify the cell.','Both plant and animal cells can have nuclei. Failing to see a wall does not settle the question.'],
+   ['It is definitely an animal cell.','A faint boundary may be hard to resolve. Can a plant cell also have a nucleus?'],
+   ['It is definitely a plant cell.','Compare the two models. Is a nucleus unique to plants?']
+  ]],
+  ['An onion cell shows only one clear outline. What should you record?',[
+   ['I can see a boundary but cannot distinguish the membrane from the wall.','A firm cell presses the membrane close to the wall. The two can look like one line.'],
+   ['This cell has lost its membrane.','The image may not separate two very close structures. What is directly visible?'],
+   ['I can see the wall controlling glucose entry.','A single outline cannot show movement of substances. Separate observation from explanation.']
+  ]]
+ ]},
+ {topic:'Photosynthesis and respiration',versions:[
+  ['A healthy green leaf is in darkness for the night. Which process continues in its cells?',[
+   ['Respiration in mitochondria','Cells continue to use food molecules to supply energy for their work, including in the dark.'],
+   ['Photosynthesis in chloroplasts','Chlorophyll needs light to capture energy. Think about how a cell can use sugars it already has.'],
+   ['Neither process','Living cells still need usable energy at night. Which process uses food?']
+  ]],
+  ['A living root hair underground has no chloroplasts. How can it obtain usable energy?',[
+   ['It respires using sugars supplied by the plant.','The root can receive sugars made in the leaves and use them in respiration.'],
+   ['It absorbs light through its wall.','The root is in darkness. Which process uses sugars and can occur at night?'],
+   ['It has no need for energy.','Taking up some mineral ions requires energy. Which structures are shared with the leaf cell?']
+  ]]
+ ]},
+ {topic:'Cell sap and support',versions:[
+  ['A soft leaf becomes firm after the plant takes up water. What has changed inside many cells?',[
+   ['The contents press more firmly against the walls.','As vacuoles take in water, pressure rises against the resisting walls.'],
+   ['Each cell has grown a new wall.','The walls were already there. What compartment can quickly change in volume?'],
+   ['The nuclei have filled with cell sap.','The nucleus contains genetic material. Where is cell sap stored?']
+  ]],
+  ['A leaf wilts on a hot afternoon even though its walls are intact. What could explain this?',[
+   ['Water loss has reduced pressure against the walls.','The vacuoles hold less water. Without the same internal pressure the tissue becomes less firm.'],
+   ['The cells have made extra walls.','The walls remain intact. Think about changes in water content instead.'],
+   ['The vacuoles have taken in more water.','Extra water in a vacuole generally increases pressure. Would this make a cell firmer or softer?']
+  ]]
+ ]},
+ {topic:'Structure and energy demand',versions:[
+  ['A heart muscle cell contracts again and again. Which feature helps supply energy for this work?',[
+   ['Many mitochondria with folded inner membranes','The folds provide a large area for reactions involved in aerobic respiration.'],
+   ['Many chloroplasts containing chlorophyll','A heart muscle cell is an animal cell. Which structures can it use to release energy from food?'],
+   ['A thick cellulose wall','Cellulose supports plant cells. What do muscle cells use for aerobic respiration?']
+  ]],
+  ['Two similar cells contain mitochondria of the same size. One has more inner membrane folds. What do the extra folds provide?',[
+   ['A larger surface for reactions of respiration','Folding packs more membrane into the same space. The surface carries proteins involved in respiration.'],
+   ['A larger surface for absorbing sunlight','Which green structure absorbs light? A mitochondrion has a different function.'],
+   ['More room for cell sap','Cell sap is in the vacuole. Imagine unfolding a folded sheet. What increases inside the same space?']
+  ]]
+ ]},
+ {topic:'Specialised cells',versions:[
+  ['A root hair cell has a long, narrow extension. How does this help the plant?',[
+   ['More surface is in contact with soil water, increasing the area for absorption.','The extension gives one cell more membrane through which water and mineral ions can enter.'],
+   ['The extension produces more light for photosynthesis.','The cell is underground. What surrounds the extension between the soil particles?'],
+   ['It increases the number of cells in the root.','The extension belongs to a single cell. Imagine tracing its outline. What changes?']
+  ]],
+  ['The centre of a human red blood cell is very thin. How does this help it take up oxygen?',[
+   ['Oxygen has a short distance to travel to haemoglobin.','The dips on both faces reduce the distance from the surface to the interior.'],
+   ['The thin centre traps a large air bubble.','The centre contains cell material. Think about the distance oxygen travels through it.'],
+   ['The thin centre makes the cell wall more rigid.','An animal cell has no cellulose wall. What happens to diffusion distance in a thinner cell?']
+  ]]
+ ]}
+];
+let round, index, corrected, tried, first, version;
+function begin(ids,which){
+  round=ids; version=which; index=0; corrected=[]; first=0;
+  $('summary').hidden=true;
+  $('question').hidden=false;
+  ask();
+}
+function score(){
+  $('running').textContent=first+' first try · '+corrected.length+' corrected';
+}
+function ask(){
+  tried=false;
+  const [stem,options]=bank[round[index]].versions[version];
+  $('counter').textContent=(version?'Fresh question ':'Question ')+(index+1)+' of '+round.length;
+  $('stem').textContent=stem;
+  $('next').hidden=true;
+  $('progress').max=round.length;
+  $('progress').value=index;
+  score();
+  choices($('answers'),options,$('feedback'),right=>{
+    if(right){
+      if(tried)corrected.push(round[index]);else first++;
+      score();
+      $('progress').value=index+1;
+      $('next').textContent=index===round.length-1?'See my review →':'Next question →';
+      $('next').hidden=false;
+    }
+    tried=true;
+  });
+}
+function finish(){
+  $('question').hidden=true;
+  const panel=$('summary');
+  panel.hidden=false;
+  const follow=corrected.length?corrected:round;
+  panel.innerHTML='<p class="sub">'+(version?'Follow-up':'First round')+'</p><h2 tabindex="-1">'+first+' of '+round.length+' on the first try</h2><p>'+corrected.length+' corrected after a clue.</p>'+
+    (corrected.length?'<h3>Revisit these ideas</h3><ul>'+corrected.map(n=>'<li>'+bank[n].topic+'</li>').join('')+'</ul><p>Explain one change you made. Then try a different question on each idea.</p>':'<p>Now explain the same science in a new situation. Try the exit ticket without looking back.</p>')+
+    '<div class="row"><a href="#explain" class="button primary">Explain a new case →</a><button id="follow">'+(version?'Practise these ideas again':'Try fresh questions')+'</button><button id="again">Restart all six</button></div>';
+  $('follow').onclick=()=>{begin(follow,1-version);$('stem').focus();};
+  $('again').onclick=()=>{begin(bank.map((_,i)=>i),0);$('stem').focus();};
+  panel.querySelector('h2').focus();
+}
+$('next').onclick=()=>{
+  index++;
+  if(index===round.length)finish();
+  else{ask();$('stem').focus();}
+};
+begin(bank.map((_,i)=>i),0);
+
+function reflect(){
+  const pending=document.querySelector('.checklist input:not(:checked)');
+  $('reflection').textContent=pending?'Check this point in your answer. '+pending.parentElement.textContent:'Try explaining the same idea for a root hair cell without looking back.';
+}
+document.querySelector('.checklist').onchange=reflect;
+$('compare').onclick=()=>{
+  $('compare').hidden=true;
+  $('model').hidden=false;
+  reflect();
+  $('model').scrollIntoView({block:'nearest'});
+  $('model').querySelector('input').focus({preventScroll:true});
+};
+$('revise').onclick=()=>{
+  $('model').hidden=true;
+  $('compare').hidden=false;
+  $('reason').focus();
+};
+
+// The online book and the app share the same SVG files. Only a downloaded
+// copy embeds them. Capture a clean page before any student enters text.
+const clean=document.documentElement.cloneNode(true);
+async function loadArt(){
+  const embedded=$('art').content;
+  await Promise.all(['plant','animal','fields'].map(async name=>{
+    let svg=embedded.querySelector('[data-picture="'+name+'"]');
+    if(!svg){
+      const response=await fetch('cells/'+name+'.svg');
+      if(!response.ok)throw Error('Missing cell drawing');
+      svg=new DOMParser().parseFromString(await response.text(),'image/svg+xml').documentElement;
+      if(svg.localName!=='svg')throw Error('Invalid cell drawing');
+      svg.dataset.picture=name;
+    }
+    pictures[name]=document.importNode(svg,true);
+  }));
+  $('views').replaceChildren(pictures.fields.cloneNode(true));
+  drawModel();
+  if(embedded.childElementCount)return;
+  $('offline').hidden=false;
+  $('offline').onclick=()=>{
+    const page=clean.cloneNode(true);
+    page.querySelector('.back').href=new URL('../bw-cells.html',location.href).href;
+    for(const svg of Object.values(pictures))page.querySelector('#art').content.append(svg.cloneNode(true));
+    const file=new Blob(['<!doctype html>',page.outerHTML],{type:'text/html;charset=utf-8'});
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(file);
+    link.download='Inside-a-cell-BW1.html';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  };
+}
+loadArt().catch(()=>{
+  drawModel();
+  $('views').innerHTML='<p>A shows adjoining boxes. B has separate flat cells with dark ovals. C has adjoining boxes lined with green discs.</p>';
+});
+</script>
+</body>
+</html>

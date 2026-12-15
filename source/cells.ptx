@@ -1,0 +1,131 @@
+<chapter xml:id="bw-cells">
+  <title>Animal and plant cells</title>
+  <p xml:id="bw1-outcome"><url href="specification/#BW1">BW1</url> investigate the structures of animal and plant cells and relate them to their functions</p>
+
+  <paragraphs xml:id="bw1-intro">
+    <title>Which two came from plants?</title>
+    <p>One drawing shows cells from the lining of a cheek. One shows the thin skin between the layers of an onion bulb. The third shows cells from a green leaf. The labels have fallen off.</p>
+    <image source="cells/fields.svg" width="100%">
+      <shortdescription>A has long joined boxes. B has separate flat cells with dark ovals. C has joined boxes edged with green discs.</shortdescription>
+    </image>
+    <p xml:id="bw1-caption">Simplified microscope views at different scales. Colours emphasise detail.</p>
+    <p><em>Choose two letters.</em> Imagine the drawings in black and white. What feature would still persuade you? Sketch it and write down a reason before reading on.</p>
+    <p xml:id="bw1-start"><url href="external/cells.html#investigate">Investigate the three drawings</url> <url href="external/cells.html#explore">Explore a cell</url></p>
+    <p xml:id="bw1-routes"><xref ref="bw-cells-2" text="title">Read less</xref> <xref ref="bw-cells-3" text="title">Standard</xref> <xref ref="bw1-evidence" text="title">Microscope work</xref> <xref ref="bw-cells-4" text="title">Go deeper</xref> <xref ref="bw1-practice" text="title">Practice</xref></p>
+  </paragraphs>
+
+  <paragraphs xml:id="bw-cells-2">
+    <title>Read less</title>
+    <p>A <term>cell</term> is the basic structural and functional unit of living organisms. A leaf contains many cells. So does your cheek. Each cell has parts that work together to keep it alive.</p>
+    <p><term>Structure</term> means how something is built. <term>Function</term> means what it does. A thin, flat cell covers a wide patch of your cheek. Many of these cells fit together to form a protective lining.</p>
+    <p>Look for a thin <term>cell membrane</term> around both cells below. It controls what passes in and out. A plant cell also has a stronger <term>cell wall</term> outside the membrane. It supports the cell.</p>
+    <p><em>In both models</em></p>
+    <p><ul>
+      <li><p>The <term>nucleus</term> holds DNA with instructions for the cell.</p></li>
+      <li><p>Many chemical reactions happen in the <term>cytoplasm</term>.</p></li>
+      <li><p><term>Mitochondria</term> help release usable energy from food.</p></li>
+    </ul></p>
+    <p><em>In the green leaf cell</em></p>
+    <p><ul>
+      <li><p><term>Chloroplasts</term> absorb light to help make sugars.</p></li>
+      <li><p>The large <term>vacuole</term> holds cell sap. Water inside helps keep the cell firm.</p></li>
+    </ul></p>
+    <p>Find each shared part in both drawings. Cover the labels. Say one job for each part you can name.</p>
+  </paragraphs>
+
+  <paragraphs xml:id="bw-cells-3">
+    <title>Standard</title>
+    <p>A small cut inside your cheek heals as living cells grow and divide. What does a cell need to do that? It needs materials, a way to use the energy in food and instructions for making new cell parts.</p>
+    <figure xml:id="bw1-animal">
+      <caption>A model of an animal cell. Follow the membrane all the way round the cell.</caption>
+      <image source="cells/animal.svg" width="96%">
+        <shortdescription>A thin membrane encloses cytoplasm, a large nucleus and several oval mitochondria with folded inner membranes.</shortdescription>
+      </image>
+    </figure>
+    <p><term>Cell membrane.</term> This thin, flexible boundary lets some substances cross more easily than others. Oxygen can pass through it. Glucose enters with the help of special proteins in the membrane. This selectivity helps the cell maintain the conditions it needs inside.</p>
+    <p><term>Cytoplasm.</term> The material inside the membrane and outside the nucleus includes a water-rich jelly and the structures suspended in it. Dissolved substances move through the jelly and take part in reactions. The first steps in breaking down glucose happen here.</p>
+    <p><term>Nucleus.</term> In most animal and plant cells the nucleus contains most of the DNA. Genes are stretches of DNA that carry instructions. By using different instructions, a cell can make the proteins it needs to do its particular job.</p>
+    <p><term>Mitochondria.</term> One is a <em>mitochondrion</em>. Much of aerobic respiration takes place here. In this process cells use oxygen to release usable energy from food molecules. The folds give the inner membrane more surface for these reactions. Think of a heart muscle cell contracting thousands of times an hour. It has many mitochondria.</p>
+    <p><em>Predict.</em> A leaf makes sugars in sunlight. Will its cells need mitochondria as well? Look for them in the second drawing.</p>
+    <figure xml:id="bw1-plant">
+      <caption>A cell from the green part of a leaf. Trace the two boundaries. The membrane lies just inside the wall.</caption>
+      <image source="cells/plant.svg" width="100%">
+        <shortdescription>A wall surrounds a membrane. Cytoplasm, nucleus, chloroplasts and mitochondria surround the central vacuole.</shortdescription>
+      </image>
+    </figure>
+    <p><term>Cell wall.</term> Strong fibres of cellulose help the wall resist stretching. Water and many dissolved substances pass through gaps in the wall. They still have to cross the membrane to enter the cell.</p>
+    <p><term>Large central vacuole.</term> Many mature plant cells have a large compartment filled with cell sap, a watery solution of sugars, salts and other substances. As water enters the vacuole, the cell contents press against the wall. The wall resists the push. This pressure keeps the cell firm, or <term>turgid</term>. When many cells lose water, a leaf can wilt even though its walls are still there.</p>
+    <p><term>Chloroplasts.</term> The green pigment chlorophyll in a chloroplast absorbs light. During <term>photosynthesis</term> the cell uses light energy to make sugars from carbon dioxide and water. A green leaf cell has chloroplasts and mitochondria. It can make sugars in light and it respires both day and night.</p>
+    <p><em>Return to A, B and C.</em> Which features agree with the models? Try to explain why two cells from the same plant could look different.</p>
+    <example xml:id="bw1-key">
+      <title>Check your identifications</title>
+      <p>A is onion bulb, B is cheek and C is leaf. A and C have clear, adjoining walls. The green discs in C are chloroplasts. The inner skin of a bulb grows away from light and usually has no chloroplasts. B shows some cheek cells separated from their neighbours. A dark nucleus alone would fit any of the three.</p>
+      <p>A pupil argues that A must be an animal cell because it is colourless. The drawings suggest a better rule for this comparison. Look for cell walls even when you cannot see chloroplasts.</p>
+    </example>
+  </paragraphs>
+
+  <paragraphs xml:id="bw1-evidence">
+    <title>What can a microscope tell us?</title>
+    <p>The drawings above are models. A model can show structures too small or too faint to see in a school microscope. A <term>micrograph</term> is a photograph taken through a microscope.</p>
+    <p>Use prepared slides supplied by your teacher or open the first three <url href="https://lima.osu.edu/biology-microscopy/organelles">micrographs from Ohio State University</url>. Compare a leaf, a cheek and an onion bulb. Can you distinguish the plant specimens using evidence other than colour?</p>
+    <p><ol>
+      <li><p>Make a table with headings <em>Specimen</em>, <em>What I see</em>, <em>What I think it is</em> and <em>What I cannot tell</em>. Include the magnification where it is given.</p></li>
+      <li><p>Study several cells in each view. Draw one whole cell and enough of its neighbours to show how they fit together. Use clear lines and label only the features you can distinguish. If you have just one cell, record that limitation.</p></li>
+      <li><p>Compare your drawings with a partner's. Point to the evidence for each label. If you disagree, look at another part of the specimen and revise one label or explain why you kept it.</p></li>
+      <li><p>Decide whether each specimen supports your original prediction. Give one observation and one reason. Name a feature of the model that you could not verify.</p></li>
+    </ol></p>
+    <example xml:id="bw1-record">
+      <title>One possible entry in the table</title>
+      <p><em>Leaf.</em> I see small green ovals near the edges of several cells. I think these are chloroplasts because they contain a green pigment. I cannot tell from a still image how quickly this leaf is making sugar.</p>
+    </example>
+    <p>In a firm plant cell the membrane usually lies so close to the wall that you see one boundary. Mitochondria are also difficult to distinguish in these views. Use <q>I cannot see it in this image</q> when that is all the evidence allows.</p>
+    <p>For more on the equipment, see <xref ref="bw-microscopy" text="title"/> and <xref ref="pr-cells" text="title"/>.</p>
+  </paragraphs>
+
+  <paragraphs xml:id="bw1-specialised">
+    <title>How does a cell's shape help it work?</title>
+    <p>A <term>specialised cell</term> has features that suit a particular job. For each of these cells, trace the outline with a finger. Where has the shape increased the area available for exchange?</p>
+    <image source="cells/specialised.svg" width="100%">
+      <shortdescription>A root hair reaches between soil particles. A red blood cell shown from above and in section has two dips.</shortdescription>
+    </image>
+    <p><term>Root hair cell.</term> The hair is a long extension of one cell. It fits between particles of soil. Much more membrane is in contact with the water around the particles, giving more surface through which water and mineral ions can enter.</p>
+    <p><term>Human red blood cell.</term> A dip on both faces makes the disc thin in the middle. Oxygen has only a short distance to travel to reach haemoglobin, the protein that carries it. The shape also gives a large surface area for exchange relative to the cell's volume. A mature human red blood cell has no nucleus, leaving more room for haemoglobin.</p>
+    <p>Compare <q>It has a long hair</q> with <q>The long extension increases the surface in contact with soil water, so there is more area for absorption.</q> The second answer explains the link. Try the same reasoning for a flat cheek cell.</p>
+  </paragraphs>
+
+  <paragraphs xml:id="bw-cells-4">
+    <title>Go deeper</title>
+    <p>A cell is three-dimensional. Imagine looking straight down at the red blood cell. Its centre looks pale. A side view shows why. There is less material in the middle for light to pass through. What mistake might you make from the first view alone?</p>
+    <p><em>Can we put a number on the extra surface?</em> Model a tiny patch on a root cell as a circle of radius 5 micrometres. Imagine it growing into a cylinder 100 micrometres long with a flat end of the same radius. A micrometre (µm) is one thousandth of a millimetre.</p>
+    <p>Which surface replaces the original patch? Which surface is extra? Estimate the extra area before you check.</p>
+    <example xml:id="bw1-area">
+      <title>Unroll the curved surface</title>
+      <p>The new flat end replaces the original circle. Unroll the side to make a rectangle. Its width is the circumference, <m>2\pi \times 5</m> µm. Its length is 100 µm. The extra area is <m>1000\pi</m> µm², about 3,140 µm².</p>
+      <p>The model holds the radius fixed. It predicts that doubling the length doubles the extra area. It cannot tell us whether twice as much water will enter. The supply of water in the soil also matters.</p>
+    </example>
+  </paragraphs>
+
+  <paragraphs xml:id="bw1-practice">
+    <title>Check your understanding</title>
+    <p xml:id="bw1-check"><url href="external/cells.html#check">Try the six questions</url> <url href="external/cells.html#explain">Explain a new case</url></p>
+    <p>After a correction, close the model. Explain why your first idea was tempting and which piece of evidence changed your mind.</p>
+    <p><em>Exam-style practice.</em> A class compares two prepared plant specimens at the same magnification. The numbers below are invented for this question. Each count records how many of ten cells showed green discs.</p>
+    <tabular halign="center">
+      <row header="yes" bottom="minor"><cell>Specimen</cell><cell>View 1</cell><cell>View 2</cell><cell>View 3</cell></row>
+      <row><cell>X</cell><cell>9</cell><cell>8</cell><cell>10</cell></row>
+      <row><cell>Y</cell><cell>0</cell><cell>0</cell><cell>0</cell></row>
+    </tabular>
+    <p><ol>
+      <li><p>Calculate the percentage of cells in X with visible green discs. Show your working.</p></li>
+      <li><p>Which specimen most likely came from inside a green leaf? Use the counts and explain the function of the discs.</p></li>
+      <li><p>A pupil says, <q>Y cannot respire.</q> Evaluate this claim. What would looking at more views help you decide?</p></li>
+    </ol></p>
+    <example xml:id="bw1-marking">
+      <title>Compare your reasoning</title>
+      <p>In X, <m>9+8+10=27</m> of the 30 cells showed discs. That is <m>27/30 \times 100 = 90</m> per cent. The high count in each view of X is consistent with green leaf tissue. The discs are likely to be chloroplasts, where chlorophyll absorbs light for photosynthesis.</p>
+      <p>We saw no green discs in the 30 cells of Y. Living cells in a root can respire using sugars supplied by leaves. More views could reveal rare green cells in Y. Counting green discs cannot establish whether respiration is taking place.</p>
+    </example>
+    <p><em>How well can you explain it?</em> Ask a partner to point to a feature on your drawing. Can you name it, describe its job and explain how its structure helps? Swap roles and ask the same three questions.</p>
+    <p><em>Tomorrow, without the drawings.</em> Sketch a leaf cell and a cheek cell. Label two structures they share. Add one feature that helps a leaf cell capture light. Explain why a leaf can droop even when its cell walls remain intact.</p>
+  </paragraphs>
+</chapter>

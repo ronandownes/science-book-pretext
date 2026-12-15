@@ -2,22 +2,8 @@
   <title>Biological World</title>
   <introduction>
     <p>The Biological World strand studies living systems from cells to organisms and ecosystems. The same recurring ideas appear at every scale: structure and function, exchange, regulation, energy, reproduction, variation, interaction and sustainability.</p>
+    <p>Start with <xref ref="bw-cells" text="title"/>. Which features help you distinguish a cell from an onion bulb from one that lines your cheek?</p>
   </introduction>
-
-  <section xml:id="bw-cells">
-    <title>Cells: the basic units of life</title>
-    <subsection><title>Read less</title>
-      <p>Living things are made of cells. Cells carry out the processes needed for life. Plant and animal cells share many structures but also have important differences.</p>
-    </subsection>
-    <subsection><title>Standard</title>
-      <p>The cell membrane controls movement of substances into and out of the cell. Cytoplasm is where many chemical reactions occur. The nucleus contains genetic material in most plant and animal cells. Mitochondria are involved in aerobic respiration.</p>
-      <p>Plant cells also have a cellulose cell wall, a large permanent vacuole in many mature cells and chloroplasts in photosynthetic tissues. Cells are specialised when their structures are adapted to particular functions.</p>
-      <example><title>Structure supports function</title><p>A root hair cell has a long extension that increases surface area for absorption. A red blood cell has a shape that supports gas transport and can pass through narrow capillaries.</p></example>
-    </subsection>
-    <subsection><title>Go deeper</title>
-      <p>Cell diagrams are simplified models. Real cells are three-dimensional, dynamic and crowded with structures and molecules. The school diagram is useful because it highlights structures relevant to the question being asked.</p>
-    </subsection>
-  </section>
 
   <section xml:id="bw-microscopy">
     <title>Microscopy and scale</title>

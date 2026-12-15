@@ -60,3 +60,10 @@ Read `PROJECT-STATUS.md` and `NEXT.md` first. Do not redesign from scratch. Pres
 ## 14 December 2026 · Making the model visible
 
 Inside the atom V2 adds six reusable counters under Matter → Reaction. Students account for each element before comparing the two pictures and explaining the mass. The matching exercise in Chemical World uses a fresh number of molecules and a change of state. The diagram shows an inventory of atoms, without simulating a reaction mechanism. One self-contained HTML file serves the book, the Apps catalogue and offline use. The next check is to collect a few anonymous examples of students’ explanations after the model is hidden.
+
+## 15 December 2026 · BW1
+
+- Promoted the former `bw-cells` section into `source/cells.ptx` and retained its address. The outcomes reference links to the chapter without changing the outcome text.
+- Added four original SVG drawings, prompts for comparing prepared specimens, a surface-area extension, exam-style data interpretation and an offline-capable activity. Keep the SVG group names `part-*` and `label-*` aligned with the explorer.
+- Checked source structure and reading routes, built the web book with 2.57.0 and validated the new chapter independently. Full-book validation reported the same 61 schema messages and 81 further messages as before the chapter change. The new chapter produced none.
+- Checked model controls, three evidence decisions, all six pairs of questions, correction scores, the independent explanation and a blank offline download in Chromium. A useful classroom check is whether pupils can justify identifying the onion when colour is hidden.

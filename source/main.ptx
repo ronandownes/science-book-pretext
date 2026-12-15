@@ -10,7 +10,7 @@
       <preface xml:id="how-to-use-this-book">
         <title>How to use this book</title>
         <p>Begin with a question. Does a heavier pendulum swing faster? Can a balance reading fall even if no gas escapes? Record your first idea so that you can return to it after you have seen the evidence.</p>
-        <p>Try <url href="external/atom.html">Inside the atom</url>, investigate <xref ref="pw-pendulum-fair-test"/> or browse the <url href="specification/">Junior Cycle Science learning outcomes</url>.</p>
+        <p>Try <url href="external/cells.html">Inside a cell</url> or <url href="external/atom.html">Inside the atom</url>, investigate <xref ref="pw-pendulum-fair-test"/> or browse the <url href="specification/">Junior Cycle Science learning outcomes</url>.</p>
         <p>Substantial ideas use three reading routes. <em>Read less</em> removes unnecessary reading load without removing the science. <em>Standard</em> gives the complete Junior Cycle explanation. <em>Go deeper</em> increases precision, mechanism, connection and transfer.</p>
         <p>Use retrieval questions before rereading. Attempt a prediction before revealing an explanation. Use hints as temporary supports, then return later without them. Practical work and Nature of Science are woven through every strand.</p>
       </preface>
@@ -27,6 +27,7 @@
     <xi:include href="chemical-world.ptx" />
     <xi:include href="chemical-patterns-energy.ptx" />
 
+    <xi:include href="cells.ptx" />
     <xi:include href="biological-world.ptx" />
     <xi:include href="life-health-reproduction.ptx" />
 

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 388" role="img" aria-labelledby="name description">
+  <title id="name">Specialised cells at different scales</title>
+  <desc id="description">A single root hair cell extends between soil particles. A red blood cell is shown face on and in a section through its thin middle.</desc>
+  <defs>
+    <linearGradient id="sap" x2="0" y2="1"><stop stop-color="#dbf8fc"/><stop offset="1" stop-color="#98dee5"/></linearGradient>
+    <linearGradient id="soil" x2=".7" y2="1"><stop stop-color="#ead7b7"/><stop offset="1" stop-color="#c59e78"/></linearGradient>
+    <radialGradient id="rbc" cx=".49" cy=".46" r=".55">
+      <stop stop-color="#ffddd0"/><stop offset=".35" stop-color="#ffb5a2"/><stop offset=".69" stop-color="#de4938"/><stop offset=".89" stop-color="#bf302b"/><stop offset="1" stop-color="#941e22"/>
+    </radialGradient>
+    <linearGradient id="slice" x2="0" y2="1"><stop stop-color="#fd8970"/><stop offset=".52" stop-color="#e8553b"/><stop offset="1" stop-color="#bd3024"/></linearGradient>
+  </defs>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#143044">
+    <g font-weight="650" font-size="33"><text x="235" y="41">Root hair cell</text><text x="728" y="41">Red blood cell</text></g>
+    <path d="M488 20V364" stroke="#cfdddf" stroke-width="2"/>
+    <g fill="url(#soil)" stroke="#ad8562" stroke-width="2">
+      <path d="M209 128Q187 91 230 82T294 100L300 130Q286 160 251 158T209 128Z"/>
+      <path d="M344 97Q377 72 413 100T439 153Q428 171 376 166T344 97Z"/>
+      <path d="M171 308Q167 280 204 257T264 256Q282 275 261 301T171 308Z"/>
+      <path d="M317 280Q316 249 358 242T426 269Q441 308 397 311T317 280Z"/>
+    </g>
+    <path id="root" d="M51 79Q27 79 27 109V290Q27 315 53 315H112Q142 315 142 288V252Q142 220 202 220C279 220 333 212 429 217C461 218 459 183 432 181C339 174 267 187 198 183Q142 182 142 148V106Q142 79 114 79Z" fill="#fff1cd" stroke="#527b3d" stroke-width="10"/>
+    <path d="M51 79Q27 79 27 109V290Q27 315 53 315H112Q142 315 142 288V252Q142 220 202 220C279 220 333 212 429 217C461 218 459 183 432 181C339 174 267 187 198 183Q142 182 142 148V106Q142 79 114 79Z" fill="none" stroke="#194e62" stroke-width="2.5"/>
+    <path d="M65 98Q45 98 45 131V263Q48 293 65 293H98Q121 293 121 263V234Q121 205 179 205L284 201Q293 195 268 195H166Q119 191 119 154V122Q119 98 99 98Z" stroke="#2d8798" stroke-width="3" fill="url(#sap)"/>
+    <ellipse cx="153" cy="199" rx="20" ry="15" fill="#bda4e2" stroke="#705397" stroke-width="3"/>
+    <circle cx="158" cy="201" r="6" fill="#74559c"/>
+    <circle cx="730" cy="154" r="88" fill="url(#rbc)" stroke="#952328" stroke-width="3"/>
+    <path d="M642 154H818" stroke="#602620" stroke-dasharray="7 6" stroke-width="2.5"/>
+    <path d="M642 158V283M818 158V283" fill="none" stroke="#8c7774" stroke-dasharray="5 6" stroke-width="2"/>
+    <path d="M642 286C642 247 688 274 730 274S818 247 818 286S772 298 730 298S642 325 642 286Z" fill="url(#slice)" stroke="#97221e" stroke-width="3"/>
+    <g font-size="28"><text x="233" y="366">Between soil particles</text><text x="728" y="366">Section through centre</text></g>
+  </g>
+</svg>

@@ -4,6 +4,8 @@ An open, expandable Junior Cycle Science learning resource for Ireland, authored
 
 The project name is `science-book-pretext`. The reader-facing title is *Well Connected Science*. The cover lives at [Books / Science](https://ronandownes.github.io/books/science/). The stable book identifier remains `jc-science`.
 
+[Animal and plant cells](https://ronandownes.github.io/science-book-pretext/bw-cells.html) is the BW1 chapter. Keep its original `bw-cells` identifier and the reading anchors `bw-cells-2` through `bw-cells-4`. Its unnumbered headings keep the whole investigation on one page. [Inside a cell](https://ronandownes.github.io/science-book-pretext/external/cells.html) has four entry points, `#investigate`, `#explore`, `#check` and `#explain`. Serve over HTTP for the shared drawings. The offline button packages a blank copy with the diagrams embedded.
+
 [Inside the atom](https://ronandownes.github.io/science-book-pretext/external/atom.html) is a self-contained offline-capable activity in `assets/atom.html`. CW3 covers the atom builder. CW2 uses models of physical change, reaction and separation. CW1 connects changes of mass reading to system boundaries and air buoyancy. The pendulum investigation pairs NS2–4 with PW1–3. Classroom datasets are illustrative.
 
 The [Science apps collection](https://ronandownes.github.io/apps/?topic=Science) is a subject view in the shared Apps catalogue. Activities stay in the book. Link to the builder with `external/atom.html#build`, the six counters with `#water`, or the review with `#quiz`. Use the printed counter task in the conservation section when devices are unavailable.
