@@ -61,8 +61,21 @@ details p{margin-top:.65rem}
 .callout{padding:1rem 1.15rem;border-left:4px solid var(--teal);background:var(--foam);border-radius:0 .4rem .4rem 0}
 .callout:empty{display:none}
 .callout.retry{color:#673707;background:#fff5e3;border-color:#b06615}
-#views{max-width:660px;margin:1.3rem auto .3rem}
-#views.mono{filter:grayscale(1)}
+#views{position:relative;max-width:660px;margin:1.3rem auto .3rem}
+#views.mono svg{filter:grayscale(1)}
+.field-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem}
+#views>svg+.field-picks{position:absolute;inset:0}
+.field-picks button{position:relative;min-width:0;padding:.3rem;border:2px solid transparent;background:transparent;color:var(--ink);border-radius:.7rem;align-items:flex-end}
+.field-picks button:hover:enabled{background:#08665d0a;border-color:var(--teal)}
+.field-picks button[aria-pressed=true]{color:var(--ink);background:#08665d0a;border-color:var(--teal)}
+.field-picks button[aria-pressed=true]:hover:enabled{background:#08665d0a}
+.field-picks button.miss{border-color:#b06615;background:#b0661508}
+.field-picks button.correct{border-color:var(--teal);background:#08665d0a}
+.field-picks button .pick-mark{position:absolute;right:.3rem;top:.3rem;background:var(--teal);color:white;border-radius:1rem;padding:.1rem .42rem;font-size:.85rem;line-height:1.4}
+.field-picks button.miss .pick-mark{background:#824105}
+.field-picks:not(.overlay) button{border-color:var(--line);align-items:center;text-align:left;overflow-wrap:anywhere;font-weight:500}
+.field-picks:not(.overlay) button[aria-pressed=true]{border-color:var(--teal)}
+.field-picks:not(.overlay) button.miss{border-color:#b06615}
 .centre{justify-content:center;text-align:center}
 .options{display:grid;gap:.65rem;counter-reset:answer}
 .options button{counter-increment:answer;justify-content:flex-start;gap:.8rem;text-align:left;line-height:1.45;font-weight:500;min-height:3.6rem}
@@ -146,6 +159,7 @@ nav a{font-size:.8rem}
  <p class="sub">Compare the evidence</p>
  <h2 id="puzzle">Which two came from plants?</h2>
  <p>These are drawings of cells from the inner skin of an onion bulb, a cheek and a green leaf. What can you see in two views that you cannot see in the third?</p>
+ <p id="pairPrompt"><strong>Click or tap the two drawings you think came from plants.</strong></p>
  <figure><div id="views"></div><figcaption>Simplified views at different scales</figcaption></figure>
  <div class="row centre"><button id="mono" aria-pressed="false">Hide colour</button></div>
  <div class="flow" id="case"></div>
@@ -325,22 +339,94 @@ const investigation=[
   ['The cell wall in A takes over photosynthesis.','A wall supports a cell. Photosynthesis needs a pigment that absorbs light. Does every part of a plant receive light?']
  ]]
 ];
+let caseStep=0, picked=[], pairResult='';
+const fieldNames=[
+ ['A','Long adjoining compartments with clear centres'],
+ ['B','Separate flattened cells with dark ovals'],
+ ['C','Adjoining compartments with small discs near their edges']
+];
+function renderPicks(){
+  const host=$('views');
+  host.querySelector('.field-picks')?.remove();
+  if(caseStep!==0)return;
+  const overlay=Boolean(host.querySelector('svg'));
+  const group=document.createElement('div');
+  group.className='field-picks'+(overlay?' overlay':'');
+  group.setAttribute('role','group');
+  group.setAttribute('aria-label','Choose two drawings');
+  for(const [letter,description] of fieldNames){
+    const button=document.createElement('button');
+    button.type='button';
+    button.setAttribute('aria-label','Drawing '+letter+': '+description);
+    if(!overlay)button.textContent=letter+' — '+description;
+    const mark=document.createElement('span');
+    mark.className='pick-mark'; mark.hidden=true; mark.setAttribute('aria-hidden','true');
+    button.append(mark);
+    button.dataset.letter=letter;
+    button.onclick=()=>pickField(letter);
+    group.append(button);
+  }
+  host.append(group);
+  updatePicks();
+}
+function updatePicks(){
+  for(const button of $('views').querySelectorAll('.field-picks button')){
+    const chosen=picked.includes(button.dataset.letter);
+    button.setAttribute('aria-pressed',String(chosen));
+    button.classList.toggle('miss',chosen&&pairResult==='wrong');
+    button.classList.toggle('correct',chosen&&pairResult==='right');
+    button.disabled=pairResult==='right';
+    const mark=button.querySelector('.pick-mark');
+    mark.hidden=!chosen;
+    mark.textContent=pairResult==='wrong'?'×':pairResult==='right'?'✓':String(picked.indexOf(button.dataset.letter)+1);
+  }
+}
+function nextDecision(step){
+  if(step===1 && $('views').classList.contains('mono')) $('mono').click();
+  $('caseNext').hidden=false;
+  const final=step===investigation.length-1;
+  $('caseNext').textContent=final?'Try the quiz →':'Next decision →';
+  $('caseNext').onclick=final?null:event=>{
+    event.preventDefault();
+    investigate(step+1);
+    $('case').querySelector('h3').focus({preventScroll:true});
+    $('views').scrollIntoView({block:'start'});
+  };
+}
+function pickField(letter){
+  if(caseStep!==0||pairResult==='right')return;
+  if(pairResult==='wrong'){picked=[];pairResult='';}
+  if(picked.includes(letter))picked=picked.filter(value=>value!==letter);
+  else picked.push(letter);
+  const feedback=$('evidence');
+  feedback.className='callout';
+  if(picked.length===2){
+    const pair=picked.slice().sort().join(' and ');
+    const [answer,help]=investigation[0][1].find(option=>option[0]===pair);
+    const right=answer===investigation[0][1][0][0];
+    pairResult=right?'right':'wrong';
+    feedback.className='callout'+(right?'':' retry');
+    feedback.textContent=(right?'Well spotted! ✓ ':'Good try. Choose two again. ')+help;
+    if(right)nextDecision(0);
+  }else{
+    feedback.textContent=picked.length?'Now choose one more drawing.':'';
+  }
+  updatePicks();
+  if(picked.length===2&&feedback.getBoundingClientRect().bottom>innerHeight)feedback.scrollIntoView({block:'nearest'});
+}
 function investigate(step){
+  caseStep=step; picked=[]; pairResult='';
   $('caseNext').hidden=true;
   $('restartCase').hidden=step===0;
+  $('pairPrompt').hidden=step!==0;
+  $('evidence').textContent='';
+  $('evidence').className='callout';
+  renderPicks();
+  if(step===0){$('case').replaceChildren();return;}
   $('case').innerHTML='<p class="sub">Decision '+(step+1)+' of 3</p><h3 tabindex="-1">'+investigation[step][0]+'</h3><div class="options"></div>';
   choices($('case').querySelector('.options'),investigation[step][1],$('evidence'),right=>{
     if(!right)return;
-    if(step===1 && $('views').classList.contains('mono')) $('mono').click();
-    $('caseNext').hidden=false;
-    const final=step===investigation.length-1;
-    $('caseNext').textContent=final?'Try the quiz →':'Next decision →';
-    $('caseNext').onclick=final?null:event=>{
-      event.preventDefault();
-      investigate(step+1);
-      $('case').querySelector('h3').focus({preventScroll:true});
-      $('views').scrollIntoView({block:'start'});
-    };
+    nextDecision(step);
   });
 }
 $('restartCase').onclick=()=>investigate(0);
@@ -510,6 +596,7 @@ async function loadArt(){
     pictures[name]=document.importNode(svg,true);
   }));
   $('views').replaceChildren(pictures.fields.cloneNode(true));
+  renderPicks();
   drawModel();
   if(embedded.childElementCount)return;
   $('offline').hidden=false;
@@ -528,6 +615,7 @@ async function loadArt(){
 loadArt().catch(()=>{
   drawModel();
   $('views').innerHTML='<p>A shows adjoining boxes. B has separate flat cells with dark ovals. C has adjoining boxes lined with green discs.</p>';
+  renderPicks();
 });
 </script>
 </body>
