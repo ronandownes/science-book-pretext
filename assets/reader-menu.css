@@ -97,3 +97,7 @@
   #bw-cells .paragraphs > .heading {break-after:avoid}
   #bw-cells :is(#bw1-start,#bw1-check) > a.external:first-child {background:white;color:black}
 }
+
+/* Pilot Word World: text labels preserve distinctions in monochrome. */
+#wc-evidence-words em { color: #155eb5; }
+#wc-evidence-thinking em { color: #187447; }

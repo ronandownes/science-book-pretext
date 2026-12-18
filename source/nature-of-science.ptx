@@ -19,6 +19,17 @@
       <p>Scientific knowledge is not a collection of guesses. Explanations gain strength when they survive repeated testing, fit multiple lines of evidence and make successful predictions. Scientific uncertainty does not mean that all explanations are equally plausible; it means conclusions have different degrees of support.</p>
       <p>Evidence can be direct or indirect. We cannot handle the centre of Earth or watch a star evolve over millions of years, yet scientists can build robust explanations from seismic waves, spectra, models and other measurable evidence.</p>
     </subsection>
+    <activity xml:id="wc-science-evidence-group">
+      <title>What does the evidence tell us?</title>
+      <p><em>Learning intention (NOS1, NOS7):</em> I can distinguish observations from inferences and recognise when evidence is insufficient.</p>
+      <p><em>Groups of three · 8 minutes.</em> Use paper or a whiteboard. Rotate investigator, recorder and evidence checker. Each person thinks independently and explains a claim.</p>
+      <p xml:id="wc-evidence-words"><em>Word World — language of science:</em> Observation: what we notice or measure. Inference: an interpretation of an observation.</p>
+      <p xml:id="wc-evidence-thinking"><em>Word World — language of thinking:</em> Compare, distinguish, justify. Use the phrase <q>Our evidence supports … but does not establish …</q></p>
+      <task><p>A closed transparent container has drops of water on the inside. Predict privately: is that enough to decide how the drops formed?</p></task>
+      <task><p>Record the observation and two possible explanations. Draw a labelled model of each. Compare what the explanations have in common and what differs.</p></task>
+      <task><p>Swap roles. Suggest one further observation that could help distinguish the explanations. Share and justify your conclusion.</p></task>
+    </activity>
+    <exercise xml:id="wc-science-evidence-independent"><title>On your own</title><statement><p>A plant's leaves are yellow. A pupil says it must need more water. Name the observation and inference. Suggest another possible explanation and one way to gather more evidence.</p></statement><solution><p>Yellow leaves are the observation; a shortage of water is the inference. Other explanations include nutrient deficiency or too much water. Check soil moisture and compare it with a healthy plant growing in similar conditions; more evidence is needed before choosing an explanation. If you treated the inference as a fact, separate what was seen from what was concluded.</p></solution></exercise>
     <exercise><title>Check your thinking</title><statement><p>A student says: “The metal turned black, so it must have burned.” Identify the observation and the inference.</p></statement><solution><p>Observation: the metal turned black. Inference: it burned. More evidence is needed before deciding what process caused the colour change.</p></solution></exercise>
   </section>
 
